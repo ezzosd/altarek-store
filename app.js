@@ -46,6 +46,7 @@
   var clearFilters=document.getElementById('clearFilters');
   var cart=[];
   var CART_KEY='altarek_cart_v1';
+  var PAGE_SIZE=24, shown=PAGE_SIZE;
   var grid=document.getElementById('storeProducts');
   var searchInput=document.getElementById('searchInput');
   var categoryCards=document.querySelectorAll('.category-card[data-category]');
@@ -53,6 +54,7 @@
   var cartList=document.getElementById('cartList');
   var cartCount=document.getElementById('cartCount');
   var sendCartButton=document.getElementById('sendCart');
+  var loadMoreBtn=document.getElementById('loadMore');
 
   try { cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]'); if(!Array.isArray(cart)) cart=[]; }
   catch(e) { cart=[]; }
@@ -120,16 +122,27 @@
     else if(currentSort==='name-desc') filtered.sort(function(a,b){return String(b.name||'').localeCompare(String(a.name||''),'ar');});
     return filtered;
   }
+  function updateLoadMore(visibleCount,totalCount) {
+    if(!loadMoreBtn) return;
+    var wrap=loadMoreBtn.parentNode;
+    if(visibleCount<totalCount) {
+      loadMoreBtn.textContent='عرض المزيد ('+(totalCount-visibleCount)+' متبقي)';
+      if(wrap) wrap.hidden=false;
+    } else if(wrap) wrap.hidden=true;
+  }
   function render() {
     if(!grid) return;
     var filtered=filterProducts();
-    if(resultsCount) resultsCount.textContent='عرض '+filtered.length+' من '+allProducts.length+' منتج';
+    var visible=filtered.slice(0,shown);
+    if(resultsCount) resultsCount.textContent='عرض '+visible.length+' من '+filtered.length+' منتج';
     if(!filtered.length) {
       var empty=allProducts.length===0;
       grid.innerHTML='<div class="empty-state">'+ICON_EMPTY+'<h3>'+(empty?'لا توجد منتجات حالياً':'لا توجد نتائج مطابقة')+'</h3><p>'+(empty?'يرجى العودة لاحقاً أو التواصل معنا للاستفسار':'جرّب تغيير كلمة البحث أو القسم')+'</p></div>';
+      updateLoadMore(0,0);
       return;
     }
-    grid.innerHTML=filtered.map(renderCard).join('');
+    grid.innerHTML=visible.map(renderCard).join('');
+    updateLoadMore(visible.length,filtered.length);
   }
   function renderCard(p) {
     var inStock=p.stock!==false;
@@ -179,10 +192,10 @@
   });
   if(searchInput) {
     var searchTimer;
-    searchInput.addEventListener('input',function(e){clearTimeout(searchTimer);searchTimer=setTimeout(function(){currentSearch=normalize(e.target.value);render();},160);});
+    searchInput.addEventListener('input',function(e){clearTimeout(searchTimer);searchTimer=setTimeout(function(){currentSearch=normalize(e.target.value);shown=PAGE_SIZE;render();},160);});
   }
-  if(brandFilter) brandFilter.addEventListener('change',function(){currentBrand=brandFilter.value;render();});
-  if(sortFilter) sortFilter.addEventListener('change',function(){currentSort=sortFilter.value;render();});
+  if(brandFilter) brandFilter.addEventListener('change',function(){currentBrand=brandFilter.value;shown=PAGE_SIZE;render();});
+  if(sortFilter) sortFilter.addEventListener('change',function(){currentSort=sortFilter.value;shown=PAGE_SIZE;render();});
   if(clearFilters) clearFilters.addEventListener('click',function(){
     currentCategory='all';currentSearch='';currentBrand='all';currentSort='default';
     if(searchInput) searchInput.value='';
@@ -197,6 +210,7 @@
       categoryCards.forEach(function(c){c.classList.remove('active');});
       if(currentCategory===cat) currentCategory='all';
       else {currentCategory=cat;card.classList.add('active');var target=document.getElementById('products');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
+      shown=PAGE_SIZE;
       render();
     });
   });
@@ -216,13 +230,14 @@
     saveCart();updateCartUI();
   });
   if(sendCartButton) sendCartButton.addEventListener('click',sendCart);
+  if(loadMoreBtn) loadMoreBtn.addEventListener('click',function(){shown+=PAGE_SIZE;render();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();if(e.ctrlKey&&e.shiftKey&&e.key==='A'){e.preventDefault();window.location.href='admin.html';}});
   var adminClicks=0,adminTimer=null,copyEl=document.querySelector('.footer p');
   if(copyEl){copyEl.style.userSelect='none';copyEl.addEventListener('click',function(){adminClicks++;clearTimeout(adminTimer);adminTimer=setTimeout(function(){adminClicks=0;},3000);if(adminClicks>=5){adminClicks=0;window.location.href='admin.html';}});}
   var yearEl=document.getElementById('year');if(yearEl)yearEl.textContent=new Date().getFullYear();
   updateCartUI();
   function loadProducts() {
-    fetch('products.json?v='+Date.now(),{cache:'no-store'})
+    fetch('products.json')
       .then(function(res){if(!res.ok)throw new Error('HTTP '+res.status);return res.json();})
       .then(function(data){if(Array.isArray(data))allProducts=data;else if(data&&Array.isArray(data.products))allProducts=data.products;else allProducts=[];populateBrandFilter();cart=cart.filter(function(item){var p=findProduct(item.id);return p&&p.stock!==false;});saveCart();updateCartUI();render();})
       .catch(function(err){console.warn('فشل تحميل المنتجات:',err);allProducts=[];render();});
