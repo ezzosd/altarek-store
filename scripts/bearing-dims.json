@@ -1,5 +1,5 @@
 {
-  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed.",
+  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed. Thrust 511/512/513/514 (51100-51411): KOYO thrust ball bearing table, Finer Power Transmissions catalogue PDF (finerpt.com/.../Thrust Ball Bearings/KOYO 51100-51400 Series.pdf); d is the bore from the designation, D and T are read from the row, and rows whose printed d disagreed would be dropped (none did). Third number for these is height T.",
   "_updated": "2026-12-06",
   "dims": {
     "2200": [
@@ -656,6 +656,276 @@
       480,
       790,
       248
+    ],
+    "51100": [
+      10,
+      24,
+      9
+    ],
+    "51101": [
+      12,
+      26,
+      9
+    ],
+    "51102": [
+      15,
+      28,
+      9
+    ],
+    "51103": [
+      17,
+      30,
+      9
+    ],
+    "51104": [
+      20,
+      35,
+      10
+    ],
+    "51105": [
+      25,
+      42,
+      11
+    ],
+    "51106": [
+      30,
+      47,
+      11
+    ],
+    "51107": [
+      35,
+      52,
+      12
+    ],
+    "51108": [
+      40,
+      60,
+      13
+    ],
+    "51109": [
+      45,
+      65,
+      14
+    ],
+    "51110": [
+      50,
+      70,
+      14
+    ],
+    "51111": [
+      55,
+      78,
+      16
+    ],
+    "51112": [
+      60,
+      85,
+      17
+    ],
+    "51113": [
+      65,
+      90,
+      18
+    ],
+    "51114": [
+      70,
+      95,
+      18
+    ],
+    "51115": [
+      75,
+      100,
+      19
+    ],
+    "51116": [
+      80,
+      105,
+      19
+    ],
+    "51117": [
+      85,
+      110,
+      19
+    ],
+    "51118": [
+      90,
+      120,
+      22
+    ],
+    "51120": [
+      100,
+      135,
+      25
+    ],
+    "51122": [
+      110,
+      145,
+      25
+    ],
+    "51124": [
+      120,
+      155,
+      25
+    ],
+    "51126": [
+      130,
+      170,
+      30
+    ],
+    "51128": [
+      140,
+      180,
+      31
+    ],
+    "51211": [
+      55,
+      90,
+      25
+    ],
+    "51212": [
+      60,
+      95,
+      26
+    ],
+    "51213": [
+      65,
+      100,
+      27
+    ],
+    "51214": [
+      70,
+      105,
+      27
+    ],
+    "51215": [
+      75,
+      110,
+      27
+    ],
+    "51216": [
+      80,
+      115,
+      28
+    ],
+    "51217": [
+      85,
+      125,
+      31
+    ],
+    "51218": [
+      90,
+      135,
+      35
+    ],
+    "51220": [
+      100,
+      150,
+      38
+    ],
+    "51305": [
+      25,
+      52,
+      18
+    ],
+    "51306": [
+      30,
+      60,
+      21
+    ],
+    "51307": [
+      35,
+      68,
+      24
+    ],
+    "51308": [
+      40,
+      78,
+      26
+    ],
+    "51309": [
+      45,
+      85,
+      28
+    ],
+    "51310": [
+      50,
+      95,
+      31
+    ],
+    "51311": [
+      55,
+      105,
+      35
+    ],
+    "51312": [
+      60,
+      110,
+      35
+    ],
+    "51313": [
+      65,
+      115,
+      36
+    ],
+    "51314": [
+      70,
+      125,
+      40
+    ],
+    "51315": [
+      75,
+      135,
+      44
+    ],
+    "51316": [
+      80,
+      140,
+      44
+    ],
+    "51317": [
+      85,
+      150,
+      49
+    ],
+    "51318": [
+      90,
+      155,
+      50
+    ],
+    "51405": [
+      25,
+      60,
+      24
+    ],
+    "51406": [
+      30,
+      70,
+      28
+    ],
+    "51407": [
+      35,
+      80,
+      32
+    ],
+    "51408": [
+      40,
+      90,
+      36
+    ],
+    "51409": [
+      45,
+      100,
+      39
+    ],
+    "51410": [
+      50,
+      110,
+      43
+    ],
+    "51411": [
+      55,
+      120,
+      48
     ],
     "6000": [
       10,

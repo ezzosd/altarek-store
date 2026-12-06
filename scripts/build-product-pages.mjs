@@ -294,7 +294,7 @@ function productPage(e, siblings) {
       e.brand ? ['الشركة المصنعة', e.brand] : null,
       d ? ['القطر الداخلي', `${d[0]} مم`] : null,
       d ? ['القطر الخارجي', `${d[1]} مم`] : null,
-      d ? ['العرض', `${d[2]} مم`] : null,
+      d ? [/^5[1-4]\d{3}/.test(String(e.name||'')) ? 'الارتفاع' : 'العرض', `${d[2]} مم`] : null,
       vLabel ? ['الإحكام', vLabel] : null
     ].filter(Boolean);
     meaning = [];
@@ -360,7 +360,7 @@ function productPage(e, siblings) {
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'القطر الداخلي', value: e.dims[0], unitCode: 'MMT' },
         { '@type': 'PropertyValue', name: 'القطر الخارجي', value: e.dims[1], unitCode: 'MMT' },
-        { '@type': 'PropertyValue', name: 'العرض', value: e.dims[2], unitCode: 'MMT' }
+        { '@type': 'PropertyValue', name: /^5[1-4]\d{3}/.test(String(e.name||'')) ? 'الارتفاع' : 'العرض', value: e.dims[2], unitCode: 'MMT' }
       ]
     } : {})
   };
