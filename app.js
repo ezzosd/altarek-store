@@ -144,8 +144,12 @@
     grid.innerHTML=visible.map(renderCard).join('');
     updateLoadMore(visible.length,filtered.length);
   }
+  function productSlug(p) {
+    return String(p.code||p.name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  }
   function renderCard(p) {
     var inStock=p.stock!==false;
+    var slug=productSlug(p), href=slug?'/p/'+slug+'/':'';
     var imageUrl=p.image || CATEGORY_IMAGE[p.category] || '';
     var imageHtml=imageUrl
       ? '<img src="'+esc(imageUrl)+'" alt="'+esc(p.name)+' - صورة توضيحية لفئة '+esc(p.category||'قطع غيار')+'" loading="lazy" onerror="this.onerror=null;this.src=\'logo.png\';" />'
@@ -161,7 +165,9 @@
     var waBtn=inStock?'<button class="btn-order btn-whatsapp" data-product-id="'+esc(p.id)+'" type="button">'+ICON_WHATSAPP+'<span>اطلب السعر عبر واتساب</span></button>':'<button class="btn-order" disabled type="button">غير متوفر</button>';
     var addBtn=inStock?'<button class="btn-add-cart" data-add-cart="'+esc(p.id)+'" type="button">أضف إلى السلة</button>':'';
     var fbBtn=inStock?'<a href="https://m.me/61562790860633" target="_blank" rel="noopener" class="btn-order btn-facebook">'+ICON_FACEBOOK+'<span>فيسبوك</span></a>':'';
-    return '<div class="product-card"><div class="product-image">'+imageHtml+badgeHtml+stockHtml+'</div><div class="product-info"><div class="product-category">'+esc(p.category||'')+'</div><h3 class="product-title">'+esc(p.name||'')+'</h3>'+specsHtml+'<div class="product-actions">'+waBtn+addBtn+fbBtn+videoBtn+'</div></div></div>';
+    var titleHtml=href?'<a href="'+href+'">'+esc(p.name||'')+'</a>':esc(p.name||'');
+    var imageBlock=href?'<a href="'+href+'" class="product-image-link" tabindex="-1" aria-hidden="true">'+imageHtml+badgeHtml+stockHtml+'</a>':imageHtml+badgeHtml+stockHtml;
+    return '<div class="product-card"><div class="product-image">'+imageBlock+'</div><div class="product-info"><div class="product-category">'+esc(p.category||'')+'</div><h3 class="product-title">'+titleHtml+'</h3>'+specsHtml+'<div class="product-actions">'+waBtn+addBtn+fbBtn+videoBtn+'</div></div></div>';
   }
   function productDetails(p) {
     return [p.code?'الكود: '+p.code:'',p.size?'المقاس: '+p.size:'',p.brand?'الشركة المصنعة: '+p.brand:''].filter(Boolean).join(' | ');
@@ -190,6 +196,12 @@
       if(product) orderProduct(product);
     }
   });
+  var initialQ='';
+  try { initialQ=new URLSearchParams(location.search).get('q')||''; } catch(e) { initialQ=''; }
+  if(initialQ) {
+    currentSearch=normalize(initialQ);
+    if(searchInput) searchInput.value=initialQ;
+  }
   if(searchInput) {
     var searchTimer;
     searchInput.addEventListener('input',function(e){clearTimeout(searchTimer);searchTimer=setTimeout(function(){currentSearch=normalize(e.target.value);shown=PAGE_SIZE;render();},160);});
