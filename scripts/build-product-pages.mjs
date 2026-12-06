@@ -19,6 +19,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
+// same file the browser loads, so a card and its product page cannot disagree
+const { photoFor } = createRequire(import.meta.url)('../photo-map.js');
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://www.altarekagency.store';
@@ -160,6 +163,13 @@ for (const p of kept) {
     product: p, code: name, slug, category: p.category, brand: p.brand || '',
     image: IMAGE[p.category] || '/images/category-bearing.svg'
   };
+  const photo = photoFor(p.category, name);
+  if (photo) {
+    e.image = photo.src;
+    e.imageAlt = `${photo.family} ${name}${photo.seal ? ` — ${photo.seal}` : ''} - صورة توضيحية`;
+  } else {
+    e.imageAlt = `صورة توضيحية لفئة ${p.category}`;
+  }
   if (p.category === 'رولمان بلي') {
     const m = /^(6[023]\d\d)-?(ZZ|2RS)C3$/i.exec(name);
     e.variant = m ? m[2].toUpperCase() : '';
@@ -403,7 +413,7 @@ ${chromeTop()}
       <a class="cta" href="${waLink(e)}" target="_blank" rel="noopener">اطلب السعر عبر واتساب</a>
       <a class="cta2" href="/#products">تصفح المنتجات</a>
     </div>
-    <div class="shot"><img src="${e.image}" alt="صورة توضيحية لفئة ${esc(e.category)}" width="260" height="260" loading="lazy"></div>
+    <div class="shot"><img src="${e.image}" alt="${esc(e.imageAlt)}" width="260" height="260" loading="lazy"></div>
   </div>
 
   <section aria-labelledby="specsTitle">
