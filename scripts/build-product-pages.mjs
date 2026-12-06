@@ -116,11 +116,15 @@ for (const p of raw) {
   next.brand = normaliseBrand(p.brand || p.badge);
   next.badge = '';
   next.code = String(p.code || name).trim();
+  delete next.dims;
+  if (p.category === 'رولمان بلي') {
+    // Verified sizes ride in products.json too, so the catalogue grid and the
+    // WhatsApp message a buyer's button builds can carry them.
+    const k = seriesKey(name);
+    if (k && dims[k]) next.size = fmtDims(dims[k]);
+  }
   if (!p.size) {
-    if (p.category === 'رولمان بلي') {
-      const m = /^(6[023]\d\d)/.exec(name);
-      if (m && dims[m[1]]) next.size = fmtDims(dims[m[1]]);
-    } else if (p.category === 'أويل سيل') {
+    if (p.category === 'أويل سيل') {
       const m = /^(\d+(?:\.\d+)?)X(\d+(?:\.\d+)?)X(\d+(?:\.\d+)?)$/i.exec(name);
       if (m) next.size = `${m[1]}×${m[2]}×${m[3]} مم`;
     } else if (p.category === 'سيور') {
@@ -294,7 +298,7 @@ function productPage(e, siblings) {
       ? `${kind} ${e.code}${e.brand ? ` ${e.brand}` : ''} — مقاس ${fmtDims(d)} | وكالة الطارق`
       : `${kind} ${e.code}${e.brand ? ` ${e.brand}` : ''} | وكالة الطارق`;
     desc = `${kind} ${e.code}${e.brand ? ` من ${e.brand}` : ''}${d ? ` بمقاس ${fmtDims(d)}` : ''}${vLabel ? `، ${vLabel}` : ''}. اطلب السعر والتوفر من وكالة الطارق عبر واتساب.`;
-    lede = `${esc(bearingType(e.code))}${d ? ` بمقاس ${iso(fmtDims(d))}` : ''}${vLabel ? `، ${esc(vLabel)}` : ''}.${e.brand ? ` من ${esc(e.brand)}.` : ''}`;
+    lede = `${esc(bearingType(e.code))}${d ? ` بمقاس ${iso(fmtDims(d))}` : ''}${vLabel ? `، ${esc(vLabel)}` : ''}${e.brand ? ` من ${esc(e.brand)}` : ''}.`;
     specRows = [
       ['النوع', bearingType(e.code)],
       ['الكود', e.code],
