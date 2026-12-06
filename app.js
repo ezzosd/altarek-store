@@ -150,9 +150,19 @@
   function renderCard(p) {
     var inStock=p.stock!==false;
     var slug=productSlug(p), href=slug?'/p/'+slug+'/':'';
-    var imageUrl=p.image || CATEGORY_IMAGE[p.category] || '';
+    // photo by family AND closure type (open / metal shielded / rubber sealed),
+    // so a 6205ZZC3 and a 6205-2RS never show the same picture. Category SVG
+    // stays as the fallback when the designation is one we cannot name.
+    var code=p.code||p.name||'';
+    var photo=(typeof window!=='undefined'&&window.photoFor)?window.photoFor(p.category,code):null;
+    var fallback=CATEGORY_IMAGE[p.category]||'';
+    var imageUrl=p.image || (photo&&photo.src) || fallback;
+    var imageAlt=photo
+      ? photo.family+(code?' '+code:'')+(photo.seal?' — '+photo.seal:'')+' - صورة توضيحية'
+      : (p.name||'')+' - صورة توضيحية لفئة '+(p.category||'قطع غيار');
+    var onErr=fallback?'this.onerror=null;this.src=\''+fallback+'\';':'this.onerror=null;this.src=\'logo.png\';';
     var imageHtml=imageUrl
-      ? '<img src="'+esc(imageUrl)+'" alt="'+esc(p.name)+' - صورة توضيحية لفئة '+esc(p.category||'قطع غيار')+'" loading="lazy" onerror="this.onerror=null;this.src=\'logo.png\';" />'
+      ? '<img src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy" width="560" height="560" onerror="'+onErr+'" />'
       : '<div class="img-placeholder">'+getCategorySVG(p.category)+'</div>';
     var badgeHtml=p.badge?'<span class="badge">'+esc(p.badge)+'</span>':'';
     var stockHtml=!inStock?'<span class="out-of-stock">غير متوفر</span>':'';
