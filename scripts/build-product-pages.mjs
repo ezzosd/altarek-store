@@ -596,7 +596,10 @@ urls.push(beltUrl);
 const smPath = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
 sm = sm.replace(/\s*<url><loc>[^<]*\/(?:p|oil-seals|belts)\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
-sm = sm.replace('</urlset>', urls.map((u) => `  <url><loc>${u}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('\n') + '\n</urlset>');
+// lastmod is the build date: these pages are regenerated whenever the catalogue
+// or the verified dimensions change, which is the only thing that alters them.
+const buildDate = new Date().toISOString().slice(0, 10);
+sm = sm.replace('</urlset>', urls.map((u) => `  <url><loc>${u}</loc><lastmod>${buildDate}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('\n') + '\n</urlset>');
 fs.writeFileSync(smPath, sm);
 console.log(`sitemap: ${urls.length} URLs`);
 
