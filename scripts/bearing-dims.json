@@ -1,7 +1,172 @@
 {
-  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed.",
+  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed. Thrust 511/512/513/514 (51100-51411): KOYO thrust ball bearing table, Finer Power Transmissions catalogue PDF (finerpt.com/.../Thrust Ball Bearings/KOYO 51100-51400 Series.pdf); d is the bore from the designation, D and T are read from the row, and rows whose printed d disagreed would be dropped (none did). Third number for these is height T. Angular contact 72/73 (7202B-7312B designations in his catalogue, incl. BE-2RZP and BECBP suffixes which share the same boundary dimensions): KOYO 7000-7300B table in the same Finer Power catalogue series (finerpt.com/.../Angular Contact Bearings/7000 Series Angular Contact/KOYO 7000-7300B.pdf). A row is only accepted when the table's printed bore equals the bore the designation implies; 17 rows failed that check (row misalignment in the PDF text layer) and were dropped rather than guessed. Cross-checked against published distributor/manufacturer pages: 7202BECBM 15/35/11, 7205BECBM 25/52/15, 7305BECBM 25/62/17, 7312BECBM 60/130/31 (SKF product page). Self-aligning 1200/1300 (1205-1313): KOYO self-aligning ball bearing table, Finer Power catalogue PDF (finerpt.com/.../Self Aligning Ball Bearings/KOYO Self Aligning Ball Bearings.pdf), bore taken from the designation and D/B from the row (the PDF's d column is offset from its rows, so the designation is the authority for d). Cross-checked 1205ETN9 = 25/52/15. Large 60/62/63 sizes (6032-6056, 6228-6244, 6326-6340), double-row angular contact 3200/3300 (3200-3222, 3303-3318) and the remaining self-aligning sizes (1200-1204, 1315): JTEKT/KOYO official product pages, jtekt.co.jp/products/bearing/en/p/detail/?pno=<designation>, read per designation from the Specification data block. 1219, 1220 and 1222 have no JTEKT page and are left out.",
   "_updated": "2026-12-06",
   "dims": {
+    "1200": [
+      10,
+      30,
+      9
+    ],
+    "1201": [
+      12,
+      32,
+      10
+    ],
+    "1202": [
+      15,
+      35,
+      11
+    ],
+    "1203": [
+      17,
+      40,
+      12
+    ],
+    "1204": [
+      20,
+      47,
+      14
+    ],
+    "1205": [
+      25,
+      52,
+      15
+    ],
+    "1206": [
+      30,
+      62,
+      16
+    ],
+    "1207": [
+      35,
+      72,
+      17
+    ],
+    "1208": [
+      40,
+      80,
+      18
+    ],
+    "1209": [
+      45,
+      85,
+      19
+    ],
+    "1210": [
+      50,
+      90,
+      20
+    ],
+    "1211": [
+      55,
+      100,
+      21
+    ],
+    "1212": [
+      60,
+      110,
+      22
+    ],
+    "1213": [
+      65,
+      120,
+      23
+    ],
+    "1214": [
+      70,
+      125,
+      24
+    ],
+    "1215": [
+      75,
+      130,
+      25
+    ],
+    "1216": [
+      80,
+      140,
+      26
+    ],
+    "1217": [
+      85,
+      150,
+      28
+    ],
+    "1218": [
+      90,
+      160,
+      30
+    ],
+    "1220K": [
+      100,
+      180,
+      34
+    ],
+    "1303": [
+      17,
+      47,
+      14
+    ],
+    "1304": [
+      20,
+      52,
+      15
+    ],
+    "1305": [
+      25,
+      62,
+      17
+    ],
+    "1306": [
+      30,
+      72,
+      19
+    ],
+    "1307": [
+      35,
+      80,
+      21
+    ],
+    "1308": [
+      40,
+      90,
+      23
+    ],
+    "1309": [
+      45,
+      100,
+      25
+    ],
+    "1310": [
+      50,
+      110,
+      27
+    ],
+    "1311": [
+      55,
+      120,
+      29
+    ],
+    "1312": [
+      60,
+      130,
+      31
+    ],
+    "1313": [
+      65,
+      140,
+      33
+    ],
+    "1314": [
+      70,
+      150,
+      35
+    ],
+    "1315": [
+      75,
+      160,
+      37
+    ],
     "2200": [
       10,
       30,
@@ -657,6 +822,466 @@
       790,
       248
     ],
+    "3200": [
+      10,
+      30,
+      14.3
+    ],
+    "3201": [
+      12,
+      32,
+      15.9
+    ],
+    "3202": [
+      15,
+      35,
+      15.9
+    ],
+    "3203": [
+      17,
+      40,
+      17.5
+    ],
+    "3204": [
+      20,
+      47,
+      20.6
+    ],
+    "3205": [
+      25,
+      52,
+      20.6
+    ],
+    "3206": [
+      30,
+      62,
+      23.8
+    ],
+    "3207": [
+      35,
+      72,
+      27
+    ],
+    "3208": [
+      40,
+      80,
+      30.2
+    ],
+    "3209": [
+      45,
+      85,
+      30.2
+    ],
+    "3210": [
+      50,
+      90,
+      30.2
+    ],
+    "3211": [
+      55,
+      100,
+      33.3
+    ],
+    "3212": [
+      60,
+      110,
+      36.5
+    ],
+    "3213": [
+      65,
+      120,
+      38.1
+    ],
+    "3214": [
+      70,
+      125,
+      39.7
+    ],
+    "3215": [
+      75,
+      130,
+      41.3
+    ],
+    "3216": [
+      80,
+      140,
+      44.4
+    ],
+    "3217": [
+      85,
+      150,
+      49.2
+    ],
+    "3218": [
+      90,
+      160,
+      52.4
+    ],
+    "3219": [
+      95,
+      170,
+      55.6
+    ],
+    "3220": [
+      100,
+      180,
+      60.3
+    ],
+    "3222": [
+      110,
+      200,
+      69.8
+    ],
+    "3303": [
+      17,
+      47,
+      22.2
+    ],
+    "3304": [
+      20,
+      52,
+      22.2
+    ],
+    "3305": [
+      25,
+      62,
+      25.4
+    ],
+    "3306": [
+      30,
+      72,
+      30.2
+    ],
+    "3307": [
+      35,
+      80,
+      34.9
+    ],
+    "3308": [
+      40,
+      90,
+      36.5
+    ],
+    "3309": [
+      45,
+      100,
+      39.7
+    ],
+    "3310": [
+      50,
+      110,
+      44.4
+    ],
+    "3311": [
+      55,
+      120,
+      49.2
+    ],
+    "3312": [
+      60,
+      130,
+      54
+    ],
+    "3313": [
+      65,
+      140,
+      58.7
+    ],
+    "3314": [
+      70,
+      150,
+      63.5
+    ],
+    "3315": [
+      75,
+      160,
+      68.3
+    ],
+    "3316": [
+      80,
+      170,
+      68.3
+    ],
+    "3317": [
+      85,
+      180,
+      73
+    ],
+    "3318": [
+      90,
+      190,
+      73
+    ],
+    "51100": [
+      10,
+      24,
+      9
+    ],
+    "51101": [
+      12,
+      26,
+      9
+    ],
+    "51102": [
+      15,
+      28,
+      9
+    ],
+    "51103": [
+      17,
+      30,
+      9
+    ],
+    "51104": [
+      20,
+      35,
+      10
+    ],
+    "51105": [
+      25,
+      42,
+      11
+    ],
+    "51106": [
+      30,
+      47,
+      11
+    ],
+    "51107": [
+      35,
+      52,
+      12
+    ],
+    "51108": [
+      40,
+      60,
+      13
+    ],
+    "51109": [
+      45,
+      65,
+      14
+    ],
+    "51110": [
+      50,
+      70,
+      14
+    ],
+    "51111": [
+      55,
+      78,
+      16
+    ],
+    "51112": [
+      60,
+      85,
+      17
+    ],
+    "51113": [
+      65,
+      90,
+      18
+    ],
+    "51114": [
+      70,
+      95,
+      18
+    ],
+    "51115": [
+      75,
+      100,
+      19
+    ],
+    "51116": [
+      80,
+      105,
+      19
+    ],
+    "51117": [
+      85,
+      110,
+      19
+    ],
+    "51118": [
+      90,
+      120,
+      22
+    ],
+    "51120": [
+      100,
+      135,
+      25
+    ],
+    "51122": [
+      110,
+      145,
+      25
+    ],
+    "51124": [
+      120,
+      155,
+      25
+    ],
+    "51126": [
+      130,
+      170,
+      30
+    ],
+    "51128": [
+      140,
+      180,
+      31
+    ],
+    "51211": [
+      55,
+      90,
+      25
+    ],
+    "51212": [
+      60,
+      95,
+      26
+    ],
+    "51213": [
+      65,
+      100,
+      27
+    ],
+    "51214": [
+      70,
+      105,
+      27
+    ],
+    "51215": [
+      75,
+      110,
+      27
+    ],
+    "51216": [
+      80,
+      115,
+      28
+    ],
+    "51217": [
+      85,
+      125,
+      31
+    ],
+    "51218": [
+      90,
+      135,
+      35
+    ],
+    "51220": [
+      100,
+      150,
+      38
+    ],
+    "51305": [
+      25,
+      52,
+      18
+    ],
+    "51306": [
+      30,
+      60,
+      21
+    ],
+    "51307": [
+      35,
+      68,
+      24
+    ],
+    "51308": [
+      40,
+      78,
+      26
+    ],
+    "51309": [
+      45,
+      85,
+      28
+    ],
+    "51310": [
+      50,
+      95,
+      31
+    ],
+    "51311": [
+      55,
+      105,
+      35
+    ],
+    "51312": [
+      60,
+      110,
+      35
+    ],
+    "51313": [
+      65,
+      115,
+      36
+    ],
+    "51314": [
+      70,
+      125,
+      40
+    ],
+    "51315": [
+      75,
+      135,
+      44
+    ],
+    "51316": [
+      80,
+      140,
+      44
+    ],
+    "51317": [
+      85,
+      150,
+      49
+    ],
+    "51318": [
+      90,
+      155,
+      50
+    ],
+    "51405": [
+      25,
+      60,
+      24
+    ],
+    "51406": [
+      30,
+      70,
+      28
+    ],
+    "51407": [
+      35,
+      80,
+      32
+    ],
+    "51408": [
+      40,
+      90,
+      36
+    ],
+    "51409": [
+      45,
+      100,
+      39
+    ],
+    "51410": [
+      50,
+      110,
+      43
+    ],
+    "51411": [
+      55,
+      120,
+      48
+    ],
     "6000": [
       10,
       26,
@@ -792,6 +1417,46 @@
       225,
       35
     ],
+    "6032": [
+      160,
+      240,
+      38
+    ],
+    "6034": [
+      170,
+      260,
+      42
+    ],
+    "6036": [
+      180,
+      280,
+      46
+    ],
+    "6038": [
+      190,
+      290,
+      46
+    ],
+    "6040": [
+      200,
+      310,
+      51
+    ],
+    "6044": [
+      220,
+      340,
+      56
+    ],
+    "6052": [
+      260,
+      400,
+      65
+    ],
+    "6056": [
+      280,
+      420,
+      65
+    ],
     "6200": [
       10,
       30,
@@ -917,10 +1582,45 @@
       230,
       40
     ],
+    "6228": [
+      140,
+      250,
+      42
+    ],
     "6230": [
       150,
       270,
       45
+    ],
+    "6232": [
+      160,
+      290,
+      48
+    ],
+    "6234": [
+      170,
+      310,
+      52
+    ],
+    "6236": [
+      180,
+      320,
+      52
+    ],
+    "6238": [
+      190,
+      340,
+      55
+    ],
+    "6240": [
+      200,
+      360,
+      58
+    ],
+    "6244": [
+      220,
+      400,
+      65
     ],
     "6300": [
       10,
@@ -1041,6 +1741,171 @@
       120,
       260,
       55
+    ],
+    "6326": [
+      130,
+      280,
+      58
+    ],
+    "6328": [
+      140,
+      300,
+      62
+    ],
+    "6330": [
+      150,
+      320,
+      65
+    ],
+    "6332": [
+      160,
+      340,
+      68
+    ],
+    "6334": [
+      170,
+      360,
+      72
+    ],
+    "6336": [
+      180,
+      380,
+      75
+    ],
+    "6338": [
+      190,
+      400,
+      78
+    ],
+    "6340": [
+      200,
+      420,
+      80
+    ],
+    "7202": [
+      15,
+      35,
+      11
+    ],
+    "7203": [
+      17,
+      40,
+      12
+    ],
+    "7204": [
+      20,
+      47,
+      14
+    ],
+    "7205": [
+      25,
+      52,
+      15
+    ],
+    "7206": [
+      30,
+      62,
+      16
+    ],
+    "7207": [
+      35,
+      72,
+      17
+    ],
+    "7208": [
+      40,
+      80,
+      18
+    ],
+    "7209": [
+      45,
+      85,
+      19
+    ],
+    "7210": [
+      50,
+      90,
+      20
+    ],
+    "7211": [
+      55,
+      100,
+      21
+    ],
+    "7212": [
+      60,
+      110,
+      22
+    ],
+    "7215": [
+      75,
+      130,
+      25
+    ],
+    "7216": [
+      80,
+      140,
+      26
+    ],
+    "7217": [
+      85,
+      150,
+      28
+    ],
+    "7302": [
+      15,
+      42,
+      13
+    ],
+    "7303": [
+      17,
+      47,
+      14
+    ],
+    "7304": [
+      20,
+      52,
+      15
+    ],
+    "7305": [
+      25,
+      62,
+      17
+    ],
+    "7306": [
+      30,
+      72,
+      19
+    ],
+    "7307": [
+      35,
+      80,
+      21
+    ],
+    "7308": [
+      40,
+      90,
+      23
+    ],
+    "7309": [
+      45,
+      100,
+      25
+    ],
+    "7310": [
+      50,
+      110,
+      27
+    ],
+    "7311": [
+      55,
+      120,
+      29
+    ],
+    "7312": [
+      60,
+      130,
+      31
     ]
   }
 }

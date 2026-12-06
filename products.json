@@ -1134,7 +1134,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6032ZZC3"
+    "code": "6032ZZC3",
+    "size": "160×240×38 مم"
   },
   {
     "id": "77",
@@ -1148,7 +1149,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6032-2RSC3"
+    "code": "6032-2RSC3",
+    "size": "160×240×38 مم"
   },
   {
     "id": "78",
@@ -1162,7 +1164,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6032MC3"
+    "code": "6032MC3",
+    "size": "160×240×38 مم"
   },
   {
     "id": "79",
@@ -1176,7 +1179,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6032C3"
+    "code": "6032C3",
+    "size": "160×240×38 مم"
   },
   {
     "id": "80",
@@ -1190,7 +1194,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6034C3"
+    "code": "6034C3",
+    "size": "170×260×42 مم"
   },
   {
     "id": "81",
@@ -1204,7 +1209,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6034ZZC3"
+    "code": "6034ZZC3",
+    "size": "170×260×42 مم"
   },
   {
     "id": "82",
@@ -1218,7 +1224,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6034-2RSC3"
+    "code": "6034-2RSC3",
+    "size": "170×260×42 مم"
   },
   {
     "id": "83",
@@ -1232,7 +1239,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6036ZZC3"
+    "code": "6036ZZC3",
+    "size": "180×280×46 مم"
   },
   {
     "id": "84",
@@ -1246,7 +1254,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6036C3"
+    "code": "6036C3",
+    "size": "180×280×46 مم"
   },
   {
     "id": "85",
@@ -1260,7 +1269,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6036MC3"
+    "code": "6036MC3",
+    "size": "180×280×46 مم"
   },
   {
     "id": "86",
@@ -1274,7 +1284,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6036-2RSC3"
+    "code": "6036-2RSC3",
+    "size": "180×280×46 مم"
   },
   {
     "id": "87",
@@ -1288,7 +1299,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6038ZZC3"
+    "code": "6038ZZC3",
+    "size": "190×290×46 مم"
   },
   {
     "id": "88",
@@ -1302,7 +1314,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6038C3"
+    "code": "6038C3",
+    "size": "190×290×46 مم"
   },
   {
     "id": "89",
@@ -1316,7 +1329,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6038-2RSC3"
+    "code": "6038-2RSC3",
+    "size": "190×290×46 مم"
   },
   {
     "id": "90",
@@ -1330,7 +1344,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6040ZZC3"
+    "code": "6040ZZC3",
+    "size": "200×310×51 مم"
   },
   {
     "id": "91",
@@ -1344,7 +1359,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6040MC3"
+    "code": "6040MC3",
+    "size": "200×310×51 مم"
   },
   {
     "id": "92",
@@ -1358,7 +1374,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6044C3"
+    "code": "6044C3",
+    "size": "220×340×56 مم"
   },
   {
     "id": "93",
@@ -1372,7 +1389,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6044MC3"
+    "code": "6044MC3",
+    "size": "220×340×56 مم"
   },
   {
     "id": "94",
@@ -1386,7 +1404,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6052C3"
+    "code": "6052C3",
+    "size": "260×400×65 مم"
   },
   {
     "id": "95",
@@ -1400,7 +1419,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6056C3"
+    "code": "6056C3",
+    "size": "280×420×65 مم"
   },
   {
     "id": "96",
@@ -2299,7 +2319,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6228C3"
+    "code": "6228C3",
+    "size": "140×250×42 مم"
   },
   {
     "id": "156",
@@ -2313,7 +2334,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6228ZZC3"
+    "code": "6228ZZC3",
+    "size": "140×250×42 مم"
   },
   {
     "id": "157",
@@ -2357,7 +2379,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6232C3"
+    "code": "6232C3",
+    "size": "160×290×48 مم"
   },
   {
     "id": "160",
@@ -2371,7 +2394,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6234C3"
+    "code": "6234C3",
+    "size": "170×310×52 مم"
   },
   {
     "id": "161",
@@ -2385,7 +2409,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6236C3"
+    "code": "6236C3",
+    "size": "180×320×52 مم"
   },
   {
     "id": "162",
@@ -2399,7 +2424,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6238C3"
+    "code": "6238C3",
+    "size": "190×340×55 مم"
   },
   {
     "id": "163",
@@ -2413,7 +2439,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6240C3"
+    "code": "6240C3",
+    "size": "200×360×58 مم"
   },
   {
     "id": "164",
@@ -2427,7 +2454,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6244C3"
+    "code": "6244C3",
+    "size": "220×400×65 مم"
   },
   {
     "id": "165",
@@ -3311,7 +3339,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6326C3"
+    "code": "6326C3",
+    "size": "130×280×58 مم"
   },
   {
     "id": "224",
@@ -3325,7 +3354,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6328C3"
+    "code": "6328C3",
+    "size": "140×300×62 مم"
   },
   {
     "id": "225",
@@ -3339,7 +3369,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6330C3"
+    "code": "6330C3",
+    "size": "150×320×65 مم"
   },
   {
     "id": "226",
@@ -3353,7 +3384,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6332C3"
+    "code": "6332C3",
+    "size": "160×340×68 مم"
   },
   {
     "id": "227",
@@ -3367,7 +3399,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6334C3"
+    "code": "6334C3",
+    "size": "170×360×72 مم"
   },
   {
     "id": "228",
@@ -3381,7 +3414,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6336C3"
+    "code": "6336C3",
+    "size": "180×380×75 مم"
   },
   {
     "id": "229",
@@ -3395,7 +3429,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6338C3"
+    "code": "6338C3",
+    "size": "190×400×78 مم"
   },
   {
     "id": "230",
@@ -3409,7 +3444,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "6340C3"
+    "code": "6340C3",
+    "size": "200×420×80 مم"
   },
   {
     "id": "231",

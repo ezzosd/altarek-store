@@ -182,6 +182,9 @@ header{background:#fff;border-bottom:1px solid var(--line);padding:14px 5%;displ
 .brand{display:flex;align-items:center;gap:10px;color:var(--wine);font-weight:800;font-size:19px}
 .brand img{height:40px;width:auto}
 .back{color:var(--wine);font-weight:700;background:#f7eef1;padding:8px 14px;border-radius:999px}
+.hsearch{display:flex;gap:6px;flex:1;min-width:200px;max-width:340px}
+.hsearch input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px}
+.hsearch button{border:0;background:var(--wine);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
 main{max-width:1000px;margin:26px auto;padding:0 18px}
 .crumbs{font-size:13px;color:var(--muted);margin-bottom:14px}
 .crumbs a{color:var(--wine)}
@@ -249,6 +252,10 @@ ${(extraLd || []).map((o) => `<script type="application/ld+json">${JSON.stringif
 const chromeTop = (active) => `<body>
 <header>
   <a class="brand" href="/"><img src="/logo.png" alt="شعار وكالة الطارق"> وكالة الطارق</a>
+  <form class="hsearch" action="/" method="get" role="search">
+    <input type="search" name="q" placeholder="ابحث بالكود أو المقاس" aria-label="ابحث بالكود أو المقاس">
+    <button type="submit">بحث</button>
+  </form>
   <a class="back" href="/#products">كل المنتجات</a>
 </header>
 <main>`;
@@ -294,7 +301,7 @@ function productPage(e, siblings) {
       e.brand ? ['الشركة المصنعة', e.brand] : null,
       d ? ['القطر الداخلي', `${d[0]} مم`] : null,
       d ? ['القطر الخارجي', `${d[1]} مم`] : null,
-      d ? ['العرض', `${d[2]} مم`] : null,
+      d ? [/^5[1-4]\d{3}/.test(String(e.name||'')) ? 'الارتفاع' : 'العرض', `${d[2]} مم`] : null,
       vLabel ? ['الإحكام', vLabel] : null
     ].filter(Boolean);
     meaning = [];
@@ -360,7 +367,7 @@ function productPage(e, siblings) {
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'القطر الداخلي', value: e.dims[0], unitCode: 'MMT' },
         { '@type': 'PropertyValue', name: 'القطر الخارجي', value: e.dims[1], unitCode: 'MMT' },
-        { '@type': 'PropertyValue', name: 'العرض', value: e.dims[2], unitCode: 'MMT' }
+        { '@type': 'PropertyValue', name: /^5[1-4]\d{3}/.test(String(e.name||'')) ? 'الارتفاع' : 'العرض', value: e.dims[2], unitCode: 'MMT' }
       ]
     } : {})
   };
