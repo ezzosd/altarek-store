@@ -159,7 +159,7 @@
     var videoBtn=p.video && /^https?:\/\//.test(p.video)?'<a href="'+esc(p.video)+'" target="_blank" rel="noopener" class="btn-video" title="فيديو">'+ICON_PLAY+'</a>':'';
     var specs=[];
     if(p.code) specs.push('الكود: '+esc(p.code));
-    if(p.size) specs.push('المقاس: '+esc(p.size));
+    if(p.size) specs.push('المقاس: <bdi dir="ltr">'+esc(p.size)+'</bdi>');
     if(p.brand) specs.push('الشركة: '+esc(p.brand));
     var specsHtml=specs.length?'<div class="product-specs" style="font-size:12px;color:#64748b;line-height:1.8;margin:7px 0;">'+specs.join(' <span aria-hidden="true">•</span> ')+'</div>':'';
     var waBtn=inStock?'<button class="btn-order btn-whatsapp" data-product-id="'+esc(p.id)+'" type="button">'+ICON_WHATSAPP+'<span>اطلب السعر عبر واتساب</span></button>':'<button class="btn-order" disabled type="button">غير متوفر</button>';
@@ -170,7 +170,7 @@
     return '<div class="product-card"><div class="product-image">'+imageBlock+'</div><div class="product-info"><div class="product-category">'+esc(p.category||'')+'</div><h3 class="product-title">'+titleHtml+'</h3>'+specsHtml+'<div class="product-actions">'+waBtn+addBtn+fbBtn+videoBtn+'</div></div></div>';
   }
   function productDetails(p) {
-    return [p.code?'الكود: '+p.code:'',p.size?'المقاس: '+p.size:'',p.brand?'الشركة المصنعة: '+p.brand:''].filter(Boolean).join(' | ');
+    return [p.code?'الكود: '+p.code:'',p.size?'المقاس: \u200e'+p.size+'\u200e':'',p.brand?'الشركة المصنعة: '+p.brand:''].filter(Boolean).join(' | ');
   }
   function orderProduct(product) {
     var details=productDetails(product);
