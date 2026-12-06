@@ -1,5 +1,5 @@
 {
-  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed. Thrust 511/512/513/514 (51100-51411): KOYO thrust ball bearing table, Finer Power Transmissions catalogue PDF (finerpt.com/.../Thrust Ball Bearings/KOYO 51100-51400 Series.pdf); d is the bore from the designation, D and T are read from the row, and rows whose printed d disagreed would be dropped (none did). Third number for these is height T.",
+  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed. Thrust 511/512/513/514 (51100-51411): KOYO thrust ball bearing table, Finer Power Transmissions catalogue PDF (finerpt.com/.../Thrust Ball Bearings/KOYO 51100-51400 Series.pdf); d is the bore from the designation, D and T are read from the row, and rows whose printed d disagreed would be dropped (none did). Third number for these is height T. Angular contact 72/73 (7202B-7312B designations in his catalogue, incl. BE-2RZP and BECBP suffixes which share the same boundary dimensions): KOYO 7000-7300B table in the same Finer Power catalogue series (finerpt.com/.../Angular Contact Bearings/7000 Series Angular Contact/KOYO 7000-7300B.pdf). A row is only accepted when the table's printed bore equals the bore the designation implies; 17 rows failed that check (row misalignment in the PDF text layer) and were dropped rather than guessed. Cross-checked against published distributor/manufacturer pages: 7202BECBM 15/35/11, 7205BECBM 25/52/15, 7305BECBM 25/62/17, 7312BECBM 60/130/31 (SKF product page).",
   "_updated": "2026-12-06",
   "dims": {
     "2200": [
@@ -1311,6 +1311,131 @@
       120,
       260,
       55
+    ],
+    "7202": [
+      15,
+      35,
+      11
+    ],
+    "7203": [
+      17,
+      40,
+      12
+    ],
+    "7204": [
+      20,
+      47,
+      14
+    ],
+    "7205": [
+      25,
+      52,
+      15
+    ],
+    "7206": [
+      30,
+      62,
+      16
+    ],
+    "7207": [
+      35,
+      72,
+      17
+    ],
+    "7208": [
+      40,
+      80,
+      18
+    ],
+    "7209": [
+      45,
+      85,
+      19
+    ],
+    "7210": [
+      50,
+      90,
+      20
+    ],
+    "7211": [
+      55,
+      100,
+      21
+    ],
+    "7212": [
+      60,
+      110,
+      22
+    ],
+    "7215": [
+      75,
+      130,
+      25
+    ],
+    "7216": [
+      80,
+      140,
+      26
+    ],
+    "7217": [
+      85,
+      150,
+      28
+    ],
+    "7302": [
+      15,
+      42,
+      13
+    ],
+    "7303": [
+      17,
+      47,
+      14
+    ],
+    "7304": [
+      20,
+      52,
+      15
+    ],
+    "7305": [
+      25,
+      62,
+      17
+    ],
+    "7306": [
+      30,
+      72,
+      19
+    ],
+    "7307": [
+      35,
+      80,
+      21
+    ],
+    "7308": [
+      40,
+      90,
+      23
+    ],
+    "7309": [
+      45,
+      100,
+      25
+    ],
+    "7310": [
+      50,
+      110,
+      27
+    ],
+    "7311": [
+      55,
+      120,
+      29
+    ],
+    "7312": [
+      60,
+      130,
+      31
     ]
   }
 }
