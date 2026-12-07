@@ -335,6 +335,17 @@
     font-weight: 800; margin-bottom: 10px;
   }
   .empty-state p { color: var(--gray); font-size: 15px; }
+  .empty-actions {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center; align-items: center; margin-top: 22px;
+  }
+  .empty-actions .btn-order { flex: 0 0 auto; padding: 12px 22px; font-size: 14px; }
+  .btn-clear-search {
+    background: transparent; color: var(--gray); border: 0; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 700; padding: 12px 6px;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .btn-clear-search:hover { color: var(--primary); }
 
   .contact-section {
     max-width: 1200px; margin: 0 auto; padding: 0 24px 80px;
