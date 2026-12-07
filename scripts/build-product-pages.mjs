@@ -218,7 +218,11 @@ ul{margin:0;padding-inline-start:20px}
 li{margin:6px 0}
 .notice{background:#fff8e8;border:1px solid #f0e0b8;border-inline-start:4px solid var(--gold);border-radius:12px;padding:16px;color:#5b4a1f}
 footer{text-align:center;color:var(--muted);padding:30px 14px 40px;font-size:14px;line-height:2}
-footer a{color:var(--wine);font-weight:700}`;
+footer a{color:var(--wine);font-weight:700}
+/* Phone widths: brand, back pill and search cannot share one line, and the search
+   input was squeezed until its placeholder read only its first words. The search
+   drops to its own full-width row instead. */
+@media(max-width:640px){header{padding:12px 4%;gap:10px}.hsearch{order:3;flex:1 1 100%;max-width:none}.brand{font-size:17px}.brand img{height:34px}}`;
 
 const PRODUCT_CSS = `
 .hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 8px 28px #0f172a0a;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:26px;align-items:center}
