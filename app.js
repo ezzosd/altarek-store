@@ -40,7 +40,10 @@
   }
 
   var allProducts=[], currentCategory='all', currentSearch='', currentBrand='all', currentSort='default';
+  var currentFamily='all', currentClosure='all';
   var brandFilter=document.getElementById('brandFilter');
+  var familyFilter=document.getElementById('familyFilter');
+  var closureFilter=document.getElementById('closureFilter');
   var sortFilter=document.getElementById('sortFilter');
   var resultsCount=document.getElementById('resultsCount');
   var clearFilters=document.getElementById('clearFilters');
@@ -102,10 +105,40 @@
     brandFilter.value=currentBrand;
     if(brandFilter.value!==currentBrand){currentBrand='all';brandFilter.value='all';}
   }
+  // family and closure come from photo-map.js, the same classification that
+  // picks the product photo, so the filter and the picture never disagree.
+  function familyKeyOf(p) {
+    if(p.category==='أويل سيل') return 'oilseal';
+    if(p.category==='سيور') return 'belt';
+    try { return (window.photoMap && window.photoMap.familyOf) ? window.photoMap.familyOf(p.code||p.name) : null; }
+    catch(e) { return null; }
+  }
+  function closureKeyOf(p) {
+    try { return (window.photoMap && window.photoMap.closureOf) ? window.photoMap.closureOf(p.code||p.name) : 'open'; }
+    catch(e) { return 'open'; }
+  }
+  function populateFamilyFilter() {
+    if(!familyFilter) return;
+    var counts={};
+    allProducts.forEach(function(p){ var k=familyKeyOf(p); if(k) counts[k]=(counts[k]||0)+1; });
+    var keys=Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a] || a.localeCompare(b); });
+    var labels=(window.photoMap && window.photoMap.FAMILY) || {};
+    familyFilter.innerHTML='<option value="all">كل الأنواع</option>'+keys.map(function(k){
+      return '<option value="'+esc(k)+'">'+esc(labels[k]||k)+' ('+counts[k]+')</option>';
+    }).join('');
+    familyFilter.value=currentFamily;
+    if(familyFilter.value!==currentFamily){currentFamily='all';familyFilter.value='all';}
+  }
   function filterProducts() {
     var filtered=allProducts.filter(function(p) {
       if(currentCategory!=='all' && (p.category||'')!==currentCategory) return false;
       if(currentBrand!=='all' && normalize(productBrand(p))!==normalize(currentBrand)) return false;
+      if(currentFamily!=='all' && familyKeyOf(p)!==currentFamily) return false;
+      if(currentClosure!=='all') {
+        // closure only means something for a bearing; seals and belts are neither
+        if((p.category||'')!=='رولمان بلي') return false;
+        if(closureKeyOf(p)!==currentClosure) return false;
+      }
       if(currentSearch) {
         var fields=[p.name,p.id,p.category,p.description,p.badge,p.code,p.size,p.brand,p.type];
         var haystack=fields.map(normalize).join(' ');
@@ -212,16 +245,29 @@
     currentSearch=normalize(initialQ);
     if(searchInput) searchInput.value=initialQ;
   }
+  // deep link: /?fam=dg&clo=shield opens the catalogue already filtered
+  try {
+    var params=new URLSearchParams(location.search);
+    var fam=params.get('fam')||'';
+    var clo=params.get('clo')||'';
+    if(fam) currentFamily=fam;
+    if(clo==='open'||clo==='shield'||clo==='rubber') currentClosure=clo;
+    if(closureFilter) closureFilter.value=currentClosure;
+  } catch(e) {}
   if(searchInput) {
     var searchTimer;
     searchInput.addEventListener('input',function(e){clearTimeout(searchTimer);searchTimer=setTimeout(function(){currentSearch=normalize(e.target.value);shown=PAGE_SIZE;render();},160);});
   }
   if(brandFilter) brandFilter.addEventListener('change',function(){currentBrand=brandFilter.value;shown=PAGE_SIZE;render();});
+  if(familyFilter) familyFilter.addEventListener('change',function(){currentFamily=familyFilter.value;shown=PAGE_SIZE;render();});
+  if(closureFilter) closureFilter.addEventListener('change',function(){currentClosure=closureFilter.value;shown=PAGE_SIZE;render();});
   if(sortFilter) sortFilter.addEventListener('change',function(){currentSort=sortFilter.value;shown=PAGE_SIZE;render();});
   if(clearFilters) clearFilters.addEventListener('click',function(){
-    currentCategory='all';currentSearch='';currentBrand='all';currentSort='default';
+    currentCategory='all';currentSearch='';currentBrand='all';currentSort='default';currentFamily='all';currentClosure='all';
     if(searchInput) searchInput.value='';
     if(brandFilter) brandFilter.value='all';
+    if(familyFilter) familyFilter.value='all';
+    if(closureFilter) closureFilter.value='all';
     if(sortFilter) sortFilter.value='default';
     categoryCards.forEach(function(c){c.classList.remove('active');});
     render();
@@ -261,7 +307,7 @@
   function loadProducts() {
     fetch('products.json')
       .then(function(res){if(!res.ok)throw new Error('HTTP '+res.status);return res.json();})
-      .then(function(data){if(Array.isArray(data))allProducts=data;else if(data&&Array.isArray(data.products))allProducts=data.products;else allProducts=[];populateBrandFilter();cart=cart.filter(function(item){var p=findProduct(item.id);return p&&p.stock!==false;});saveCart();updateCartUI();render();})
+      .then(function(data){if(Array.isArray(data))allProducts=data;else if(data&&Array.isArray(data.products))allProducts=data.products;else allProducts=[];populateBrandFilter();populateFamilyFilter();cart=cart.filter(function(item){var p=findProduct(item.id);return p&&p.stock!==false;});saveCart();updateCartUI();render();})
       .catch(function(err){console.warn('فشل تحميل المنتجات:',err);allProducts=[];render();});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadProducts);else loadProducts();
