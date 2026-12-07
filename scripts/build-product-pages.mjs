@@ -218,7 +218,11 @@ ul{margin:0;padding-inline-start:20px}
 li{margin:6px 0}
 .notice{background:#fff8e8;border:1px solid #f0e0b8;border-inline-start:4px solid var(--gold);border-radius:12px;padding:16px;color:#5b4a1f}
 footer{text-align:center;color:var(--muted);padding:30px 14px 40px;font-size:14px;line-height:2}
-footer a{color:var(--wine);font-weight:700}`;
+footer a{color:var(--wine);font-weight:700}
+/* Phone widths: brand, back pill and search cannot share one line, and the search
+   input was squeezed until its placeholder read only its first words. The search
+   drops to its own full-width row instead. */
+@media(max-width:640px){header{padding:12px 4%;gap:10px}.hsearch{order:3;flex:1 1 100%;max-width:none}.brand{font-size:17px}.brand img{height:34px}}`;
 
 const PRODUCT_CSS = `
 .hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 8px 28px #0f172a0a;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:26px;align-items:center}
@@ -602,6 +606,162 @@ ${footer}`;
 fs.mkdirSync(path.join(ROOT, 'belts'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'belts', 'index.html'), beltPage);
 urls.push(beltUrl);
+
+// ---------- bearing hubs (UCP / UCF / UCFL / UCFC / SNL) ----------
+// These five guide pages are linked from the home page. They used to carry their
+// own stylesheet (Tahoma, a plain text header), so a buyer who clicked one left
+// the shop's look behind. They are generated here now, through the same head(),
+// chromeTop() and footer as every other page, so they cannot drift again.
+const SKF_UC = 'https://au.promo.skf.com/acton/media/23423/skf-mounted-ball-bearing-units-and-insert-bearings-uc-range';
+const SKF_SNL_PDF = 'https://www.skf.com/binaries/pub12/Images/0901d196803969af-13186_1-EN-SKF-bearing-housings-and-roller-bearing-units_tcm_12-315185.pdf';
+const SKF_SNL_PAGE = 'https://www.skf.com/ee/products/mounted-bearings/bearing-housings/split-pillow-block-housings-snl-2-3-5-6-series/productid-SNL%20524-620%20V';
+const MATCH_NOTICE = 'لا تعتمد على رقم الموديل وحده عند الاستبدال؛ قد تختلف أبعاد جسم الكرسي وملحقاته باختلاف الشركة المصنعة. أرسل صورة القطعة أو رقمها وقطر العمود لمراجعة المطابقة قبل تأكيد الطلب.';
+
+const BEARING_HUBS = [
+  {
+    slug: 'ucp', code: 'UCP',
+    title: 'كراسي رولمان بلي UCP – كرسي قائم بقاعدة | وكالة الطارق',
+    desc: 'تعرف على UCP قاعدة قائمة (Pillow Block) واختيار المقاس المناسب حسب قطر العمود وأبعاد التثبيت. اطلب السعر والتوفر من وكالة الطارق عبر واتساب.',
+    h1: 'كراسي رولمان بلي UCP – كرسي قائم بقاعدة',
+    lede: 'كرسي UCP وحدة رولمان بلي مركبة في جسم قائم بقاعدة للتثبيت على سطح أفقي. يُستخدم عادةً لدعم الأعمدة والمحاور في السيور الناقلة والماكينات والمعدات الصناعية.',
+    shape: 'قاعدة قائمة (Pillow Block)',
+    install: 'التثبيت من خلال قاعدة الكرسي على سطح الماكينة، مع مراعاة ارتفاع مركز العمود ومسافة ثقوب التثبيت.',
+    choose: 'قطر العمود، رقم البلية الداخلية، أبعاد القاعدة، ارتفاع مركز العمود، نوع القفل والإحكام.',
+    faqQ: 'متى أختار UCP؟',
+    faqA: 'يُختار UCP عندما يكون المطلوب دعم العمود من أسفل باستخدام قاعدة تثبيت أفقية.',
+    ref: 'توضح SKF أشكال وحدات UC: UCP بقاعدة قائمة، UCF بفلانشة مربعة ذات أربعة مسامير، UCFL بفلانشة بيضاوية ذات مسمارين، وUCFC بفلانشة دائرية ذات أربعة مسامير. نطاق الأقطار المتاح يختلف باختلاف السلسلة والموديل.',
+    refLinks: [['مرجع SKF الرسمي لوحدات UC', SKF_UC]],
+    photo: '/images/photos/housed-pillow.jpg', photoAlt: 'وحدة كرسي رولمان بلي بقاعدة قائمة UCP — صورة توضيحية'
+  },
+  {
+    slug: 'ucf', code: 'UCF',
+    title: 'كراسي رولمان بلي UCF – فلانشة مربعة | وكالة الطارق',
+    desc: 'تعرف على UCF فلانشة مربعة بأربعة مسامير واختيار المقاس المناسب حسب قطر العمود وأبعاد التثبيت. اطلب السعر والتوفر من وكالة الطارق عبر واتساب.',
+    h1: 'كراسي رولمان بلي UCF – فلانشة مربعة',
+    lede: 'كرسي UCF وحدة فلانشة مربعة بأربع نقاط تثبيت، مناسبة لتركيب العمود على جانب هيكل أو لوح تثبيت. يسهّل شكل الفلانشة توزيع نقاط الربط حول جسم الكرسي.',
+    shape: 'فلانشة مربعة بأربعة مسامير',
+    install: 'التثبيت على سطح رأسي أو جانبي باستخدام ثقوب الفلانشة الأربعة، بعد مطابقة نمط الثقوب والمساحة المتاحة.',
+    choose: 'قطر العمود، أبعاد الفلانشة، المسافة بين الثقوب، رقم البلية ونوع الإحكام.',
+    faqQ: 'متى أختار UCF؟',
+    faqA: 'يكون UCF خيارًا مناسبًا عندما تحتاج إلى فلانشة مربعة وأربع نقاط تثبيت.',
+    ref: 'توضح SKF أشكال وحدات UC: UCP بقاعدة قائمة، UCF بفلانشة مربعة ذات أربعة مسامير، UCFL بفلانشة بيضاوية ذات مسمارين، وUCFC بفلانشة دائرية ذات أربعة مسامير. نطاق الأقطار المتاح يختلف باختلاف السلسلة والموديل.',
+    refLinks: [['مرجع SKF الرسمي لوحدات UC', SKF_UC]],
+    photo: null, ogImage: '/images/category-bearing.svg'
+  },
+  {
+    slug: 'ucfl', code: 'UCFL',
+    title: 'كراسي رولمان بلي UCFL – فلانشة بيضاوية | وكالة الطارق',
+    desc: 'تعرف على UCFL فلانشة بيضاوية بنقطتي تثبيت واختيار المقاس المناسب حسب قطر العمود وأبعاد التثبيت. اطلب السعر والتوفر من وكالة الطارق عبر واتساب.',
+    h1: 'كراسي رولمان بلي UCFL – فلانشة بيضاوية',
+    lede: 'كرسي UCFL وحدة فلانشة بيضاوية ذات نقطتي تثبيت، وتُستخدم عندما تكون مساحة التركيب أو ترتيب المسامير مناسبًا لهذا الشكل المدمج.',
+    shape: 'فلانشة بيضاوية بنقطتي تثبيت',
+    install: 'التثبيت من خلال نقطتي الربط في الفلانشة. يجب التأكد من المسافة بين الثقوب وقطر العمود قبل الطلب.',
+    choose: 'قطر العمود، المسافة بين مسماري التثبيت، أبعاد الفلانشة، رقم البلية والإحكام.',
+    faqQ: 'متى أختار UCFL؟',
+    faqA: 'يُستخدم UCFL عندما تكون الفلانشة البيضاوية ذات نقطتي التثبيت هي الأنسب لمساحة التركيب.',
+    ref: 'توضح SKF أشكال وحدات UC: UCP بقاعدة قائمة، UCF بفلانشة مربعة ذات أربعة مسامير، UCFL بفلانشة بيضاوية ذات مسمارين، وUCFC بفلانشة دائرية ذات أربعة مسامير. نطاق الأقطار المتاح يختلف باختلاف السلسلة والموديل.',
+    refLinks: [['مرجع SKF الرسمي لوحدات UC', SKF_UC]],
+    photo: '/images/photos/housed-flange.jpg', photoAlt: 'وحدة كرسي رولمان بلي بفلانشة UCFL — صورة توضيحية'
+  },
+  {
+    slug: 'ucfc', code: 'UCFC',
+    title: 'كراسي رولمان بلي UCFC – فلانشة دائرية | وكالة الطارق',
+    desc: 'تعرف على UCFC فلانشة دائرية واختيار المقاس المناسب حسب قطر العمود وأبعاد التثبيت. اطلب السعر والتوفر من وكالة الطارق عبر واتساب.',
+    h1: 'كراسي رولمان بلي UCFC – فلانشة دائرية',
+    lede: 'كرسي UCFC وحدة فلانشة دائرية بأربع نقاط تثبيت. يجب مراجعة شكل سطح التمركز وقطر الفتحة في كتالوج الموديل المطلوب، لأن التفاصيل قد تختلف حسب الشركة.',
+    shape: 'فلانشة دائرية',
+    install: 'مطابقة قطر التمركز إن وجد، وقطر العمود، ونمط وعدد ثقوب التثبيت مع سطح الماكينة.',
+    choose: 'قطر العمود، قطر التمركز، نمط الثقوب، رقم البلية، وطريقة الإحكام.',
+    faqQ: 'متى أختار UCFC؟',
+    faqA: 'قبل طلب UCFC تحقّق من وجود بروز تمركز وأبعاده؛ فالتصميم قد يختلف بين الشركات.',
+    ref: 'توضح SKF أشكال وحدات UC: UCP بقاعدة قائمة، UCF بفلانشة مربعة ذات أربعة مسامير، UCFL بفلانشة بيضاوية ذات مسمارين، وUCFC بفلانشة دائرية ذات أربعة مسامير. نطاق الأقطار المتاح يختلف باختلاف السلسلة والموديل.',
+    refLinks: [['مرجع SKF الرسمي لوحدات UC', SKF_UC]],
+    photo: null, ogImage: '/images/category-bearing.svg'
+  },
+  {
+    slug: 'snl', code: 'SNL',
+    title: 'بيوت رولمان بلي SNL – بيت مشطور | وكالة الطارق',
+    desc: 'تعرف على SNL بيت مشطور (Split Plummer Block Housing) واختيار المقاس المناسب حسب قطر العمود وأبعاد التثبيت. اطلب السعر والتوفر من وكالة الطارق عبر واتساب.',
+    h1: 'بيوت رولمان بلي SNL – بيت مشطور',
+    lede: 'SNL هو بيت رولمان بلي مشطور يتكون من جزأين، غطاء وقاعدة، ويُستخدم مع أنواع مناسبة من البليات والمحامل. ليس هو نفس وحدة UC ذات البلية الكروية المركبة.',
+    shape: 'بيت مشطور (Split Plummer Block Housing)',
+    install: 'تُثبت القاعدة على هيكل الماكينة ثم يُركب المحمل وملحقاته وفق كتالوج الشركة المصنعة وتعليمات التجميع.',
+    choose: 'رقم البيت، نوع ورقم المحمل، قطر العمود، جلبة التثبيت عند الحاجة، الأختام وملحقات التزييت.',
+    faqQ: 'متى أختار SNL؟',
+    faqA: 'تسميات SNL 2 و3 و5 و6 ترتبط بسلاسل وتصميمات مختلفة في كتالوج SKF؛ لا يكفي رقم SNL وحده لتحديد كل مكونات التجميعة.',
+    ref: 'توضح كتالوجات SKF أن سلسلة SNL تشمل بيوتًا مشطورة للسلاسل 2 و3 و5 و6، وتُستخدم مع أنواع وأبعاد مختلفة من المحامل. يجب تحديد رقم البيت والمحمل والأختام والملحقات من الكتالوج قبل اعتماد المقاس.',
+    refLinks: [['كتالوج SKF الرسمي لبيوت المحامل (PDF)', SKF_SNL_PDF], ['مثال صفحة مواصفات SNL من SKF', SKF_SNL_PAGE]],
+    photo: null, ogImage: '/images/category-bearing.svg'
+  }
+];
+
+const hubOthers = (self) => BEARING_HUBS
+  .filter((h) => h.slug !== self)
+  .map((h) => `<a class="sib" href="/bearings/${h.slug}/">${h.code}<span>${esc(h.shape)}</span></a>`)
+  .join('\n      ');
+
+for (const h of BEARING_HUBS) {
+  const url = `${SITE}/bearings/${h.slug}/`;
+  const waMsg = `مرحباً وكالة الطارق، أريد الاستفسار عن ${h.code}، برجاء تأكيد المقاسات المتاحة والسعر. قطر العمود: `;
+  const page = `${head({
+    title: h.title, desc: h.desc, url, image: h.ogImage || h.photo, extraLd: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h.h1, url, inLanguage: 'ar' },
+      {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'كراسي رولمان بلي', item: `${SITE}/#products` },
+          { '@type': 'ListItem', position: 3, name: h.code, item: url }
+        ]
+      }
+    ]
+  })}
+${chromeTop()}
+  <nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a> ← <a href="/#products">رولمان بلي</a> ← <span>${h.code}</span></nav>
+  <div class="hero"${h.photo ? '' : ' style="grid-template-columns:1fr"'}>
+    <div>
+      <p class="eyebrow">${h.code} · كراسي رولمان البلي</p>
+      <h1>${esc(h.h1)}</h1>
+      <p class="lede">${esc(h.lede)}</p>
+      <p class="spec-inline">شكل الكرسي: ${esc(h.shape)}</p>
+      <a class="cta" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">اطلب السعر عبر واتساب</a>
+    </div>
+    ${h.photo ? `<div class="shot"><img src="${h.photo}" alt="${esc(h.photoAlt)}" width="560" height="560"></div>` : ''}
+  </div>
+
+  <section aria-labelledby="installTitle">
+    <h2 id="installTitle">طريقة التثبيت</h2>
+    <p>${esc(h.install)}</p>
+  </section>
+
+  <section aria-labelledby="chooseTitle">
+    <h2 id="chooseTitle">كيف تختار المقاس الصحيح؟</h2>
+    <p>${esc(h.choose)}</p>
+    <p class="notice" style="margin-top:14px">${esc(MATCH_NOTICE)}</p>
+  </section>
+
+  <section aria-labelledby="faqTitle">
+    <h2 id="faqTitle">سؤال شائع</h2>
+    <p><strong>${esc(h.faqQ)}</strong></p>
+    <p>${esc(h.faqA)}</p>
+  </section>
+
+  <section aria-labelledby="refTitle">
+    <h2 id="refTitle">مرجع فني من الشركة المصنعة</h2>
+    <p>${esc(h.ref)}</p>
+    <p>${h.refLinks.map(([label, href]) => `<a href="${href}" target="_blank" rel="noopener nofollow" style="color:var(--wine);font-weight:700">${esc(label)}</a>`).join(' · ')}</p>
+  </section>
+
+  <section aria-labelledby="othersTitle">
+    <h2 id="othersTitle">أنواع أخرى من كراسي الرولمان بلي</h2>
+    <div class="sibs">
+      ${hubOthers(h.slug)}
+    </div>
+  </section>
+</main>
+${footer}`;
+  fs.mkdirSync(path.join(ROOT, 'bearings', h.slug), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'bearings', h.slug, 'index.html'), page);
+}
 
 // ---------- sitemap ----------
 const smPath = path.join(ROOT, 'sitemap.xml');
