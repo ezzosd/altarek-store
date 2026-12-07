@@ -111,6 +111,9 @@
     return { src: DIR + file + '.jpg', family: FAMILY[fam], seal: SEAL[seal] || '' };
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { photoFor: photoFor, closureOf: closureOf, familyOf: familyOf };
-  if (root) root.photoFor = photoFor;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { photoFor: photoFor, closureOf: closureOf, familyOf: familyOf, FAMILY: FAMILY, SEAL: SEAL };
+  if (root) {
+    root.photoFor = photoFor;
+    root.photoMap = { photoFor: photoFor, closureOf: closureOf, familyOf: familyOf, FAMILY: FAMILY, SEAL: SEAL };
+  }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
