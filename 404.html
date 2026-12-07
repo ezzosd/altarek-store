@@ -72,6 +72,7 @@
   .search-form input {
     flex: 1; border: 0; background: transparent; padding: 10px 16px;
     font-size: 15px; color: var(--dark); outline: none; font-family: inherit;
+    min-width: 0; text-overflow: ellipsis;
   }
   .search-form button {
     border: 0; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 15px;
@@ -137,7 +138,7 @@
     <p class="lead">الرابط اللي فتحته مش موجود أو الكود اتكتب بشكل مختلف. اكتب الكود أو المقاس في البحث، أو ابعتلنا على واتساب ونساعدك تلاقيه.</p>
 
     <form class="search-form" action="/" method="get" role="search">
-      <input type="search" name="q" placeholder="ابحث بالكود أو المقاس أو اسم الشركة..." aria-label="ابحث عن منتج" autocomplete="off">
+      <input type="search" name="q" placeholder="ابحث بالكود أو المقاس" aria-label="ابحث بالكود أو المقاس أو اسم الشركة" autocomplete="off">
       <button type="submit">ابحث</button>
     </form>
 

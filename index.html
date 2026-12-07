@@ -203,7 +203,7 @@
     background: var(--white); color: var(--dark);
     transition: var(--transition); box-shadow: var(--shadow-md);
   }
-  .search-bar input::placeholder { color: var(--gray-light); }
+  .search-bar input::placeholder { color: var(--gray-light); text-overflow: ellipsis; }
   .search-bar input:focus {
     outline: none; border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(139,30,63,0.10);
@@ -596,7 +596,7 @@
 <h2 id="products" class="section-title">أحدث المنتجات</h2>
 <p class="section-subtitle">تصفح أحدث ما وصلنا من منتجات أصلية</p>
 <div class="search-bar">
-  <input type="search" id="searchInput" placeholder="ابحث بالاسم أو الكود أو المقاس أو الشركة..." aria-label="بحث">
+  <input type="search" id="searchInput" placeholder="ابحث بالكود أو المقاس" aria-label="ابحث بالكود أو المقاس أو اسم الشركة">
 </div>
 <div class="product-filter-bar" aria-label="تصفية المنتجات">
   <label>الشركة / العلامة
