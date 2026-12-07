@@ -44,3 +44,13 @@ footer a{color:var(--wine);font-weight:700}
 .chart td a{color:var(--wine);font-weight:700}
 .chart th{width:auto;font-size:13px}
 .chart td{font-size:14px}
+
+/* Phone widths: brand, back pill and search cannot share one line, and the search
+   input was squeezed until its placeholder read only the first few words.
+   Drop the search onto its own full-width row instead. */
+@media(max-width:640px){
+  header{padding:12px 4%;gap:10px}
+  .hsearch{order:3;flex:1 1 100%;max-width:none}
+  .brand{font-size:17px}
+  .brand img{height:34px}
+}
