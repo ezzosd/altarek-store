@@ -255,6 +255,7 @@ const head = ({ title, desc, url, image, extraLd }) => `<!doctype html>
 <meta property="og:image" content="${SITE}${image}">
 <meta property="og:site_name" content="وكالة الطارق">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -606,7 +607,10 @@ urls.push(beltUrl);
 const smPath = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
 sm = sm.replace(/\s*<url><loc>[^<]*\/(?:p|oil-seals|belts)\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
-sm = sm.replace('</urlset>', urls.map((u) => `  <url><loc>${u}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('\n') + '\n</urlset>');
+// lastmod is the build date: these pages are regenerated whenever the catalogue
+// or the verified dimensions change, which is the only thing that alters them.
+const buildDate = new Date().toISOString().slice(0, 10);
+sm = sm.replace('</urlset>', urls.map((u) => `  <url><loc>${u}</loc><lastmod>${buildDate}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('\n') + '\n</urlset>');
 fs.writeFileSync(smPath, sm);
 console.log(`sitemap: ${urls.length} URLs`);
 
