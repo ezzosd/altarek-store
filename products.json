@@ -5889,7 +5889,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU206ECMC3"
+    "code": "NU206ECMC3",
+    "size": "30×62×16 مم"
   },
   {
     "id": "393",
@@ -6098,7 +6099,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU220ECMC3"
+    "code": "NU220ECMC3",
+    "size": "100×180×34 مم"
   },
   {
     "id": "407",
@@ -6112,7 +6114,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU222ECMC3"
+    "code": "NU222ECMC3",
+    "size": "110×200×38 مم"
   },
   {
     "id": "408",
@@ -6126,7 +6129,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU224ECMC3"
+    "code": "NU224ECMC3",
+    "size": "120×215×40 مم"
   },
   {
     "id": "409",
@@ -6140,7 +6144,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU226ECMC3"
+    "code": "NU226ECMC3",
+    "size": "130×230×40 مم"
   },
   {
     "id": "410",
@@ -6154,7 +6159,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU228ECMC3"
+    "code": "NU228ECMC3",
+    "size": "140×250×42 مم"
   },
   {
     "id": "411",
@@ -6168,7 +6174,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU230ECMC3"
+    "code": "NU230ECMC3",
+    "size": "150×270×45 مم"
   },
   {
     "id": "412",
@@ -6182,7 +6189,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU232ECMC3"
+    "code": "NU232ECMC3",
+    "size": "160×290×48 مم"
   },
   {
     "id": "413",
@@ -6196,7 +6204,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU234ECMC3"
+    "code": "NU234ECMC3",
+    "size": "170×310×52 مم"
   },
   {
     "id": "414",
@@ -6210,7 +6219,8 @@
     "description": "",
     "stock": true,
     "brand": "SKF",
-    "code": "NU236ECMC3"
+    "code": "NU236ECMC3",
+    "size": "180×320×52 مم"
   },
   {
     "id": "415",

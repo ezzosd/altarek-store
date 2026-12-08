@@ -1,5 +1,5 @@
 {
-  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed. Thrust 511/512/513/514 (51100-51411): KOYO thrust ball bearing table, Finer Power Transmissions catalogue PDF (finerpt.com/.../Thrust Ball Bearings/KOYO 51100-51400 Series.pdf); d is the bore from the designation, D and T are read from the row, and rows whose printed d disagreed would be dropped (none did). Third number for these is height T. Angular contact 72/73 (7202B-7312B designations in his catalogue, incl. BE-2RZP and BECBP suffixes which share the same boundary dimensions): KOYO 7000-7300B table in the same Finer Power catalogue series (finerpt.com/.../Angular Contact Bearings/7000 Series Angular Contact/KOYO 7000-7300B.pdf). A row is only accepted when the table's printed bore equals the bore the designation implies; 17 rows failed that check (row misalignment in the PDF text layer) and were dropped rather than guessed. Cross-checked against published distributor/manufacturer pages: 7202BECBM 15/35/11, 7205BECBM 25/52/15, 7305BECBM 25/62/17, 7312BECBM 60/130/31 (SKF product page). Self-aligning 1200/1300 (1205-1313): KOYO self-aligning ball bearing table, Finer Power catalogue PDF (finerpt.com/.../Self Aligning Ball Bearings/KOYO Self Aligning Ball Bearings.pdf), bore taken from the designation and D/B from the row (the PDF's d column is offset from its rows, so the designation is the authority for d). Cross-checked 1205ETN9 = 25/52/15. Large 60/62/63 sizes (6032-6056, 6228-6244, 6326-6340), double-row angular contact 3200/3300 (3200-3222, 3303-3318) and the remaining self-aligning sizes (1200-1204, 1315): JTEKT/KOYO official product pages, jtekt.co.jp/products/bearing/en/p/detail/?pno=<designation>, read per designation from the Specification data block. 1219, 1220 and 1222 have no JTEKT page and are left out. Cylindrical NU/NJ/NUP (NU202-NU234, NJ202-NJ236, NUP202-NUP220, NJ1010-NJ1012, NJ2303, NJ230-NJ234 in his catalogue): JTEKT official product pages per designation, accepted only when Nachi 200/300 series catalogue row and KOYO NU/NJ catalogue row agree with it (both Finer Power catalogue PDFs). Angular contact large 72/73 and precision spindle 719xx/B70xx: no source in hand, left blank. Thrust 511/512/513/514 already covered above; re-read and re-confirmed this pass. Angular contact 72B/73B large sizes (7222B-7332B) and precision spindle 719xx/B70xx: NTN Rolling Bearings catalogue, angular contact ball bearings chapter (ntnglobal.com/en/products/catalog/pdf/2203E_b04.pdf), read row by row with the bore taken from the table's bore-group heading. The parser was validated against the 43 designations already in this file (7202B, 7205B, 7316B, 7320B, 7301 and others): all 43 agreed exactly, none disagreed. NTN prints the 719xx series as 79xx and the B70xx series as 70xx; that mapping is used for those codes. 71900-71904 are not in that table and stay blank.",
+  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed. Thrust 511/512/513/514 (51100-51411): KOYO thrust ball bearing table, Finer Power Transmissions catalogue PDF (finerpt.com/.../Thrust Ball Bearings/KOYO 51100-51400 Series.pdf); d is the bore from the designation, D and T are read from the row, and rows whose printed d disagreed would be dropped (none did). Third number for these is height T. Angular contact 72/73 (7202B-7312B designations in his catalogue, incl. BE-2RZP and BECBP suffixes which share the same boundary dimensions): KOYO 7000-7300B table in the same Finer Power catalogue series (finerpt.com/.../Angular Contact Bearings/7000 Series Angular Contact/KOYO 7000-7300B.pdf). A row is only accepted when the table's printed bore equals the bore the designation implies; 17 rows failed that check (row misalignment in the PDF text layer) and were dropped rather than guessed. Cross-checked against published distributor/manufacturer pages: 7202BECBM 15/35/11, 7205BECBM 25/52/15, 7305BECBM 25/62/17, 7312BECBM 60/130/31 (SKF product page). Self-aligning 1200/1300 (1205-1313): KOYO self-aligning ball bearing table, Finer Power catalogue PDF (finerpt.com/.../Self Aligning Ball Bearings/KOYO Self Aligning Ball Bearings.pdf), bore taken from the designation and D/B from the row (the PDF's d column is offset from its rows, so the designation is the authority for d). Cross-checked 1205ETN9 = 25/52/15. Large 60/62/63 sizes (6032-6056, 6228-6244, 6326-6340), double-row angular contact 3200/3300 (3200-3222, 3303-3318) and the remaining self-aligning sizes (1200-1204, 1315): JTEKT/KOYO official product pages, jtekt.co.jp/products/bearing/en/p/detail/?pno=<designation>, read per designation from the Specification data block. 1219, 1220 and 1222 have no JTEKT page and are left out. Cylindrical NU/NJ/NUP (NU202-NU234, NJ202-NJ236, NUP202-NUP220, NJ1010-NJ1012, NJ2303, NJ230-NJ234 in his catalogue): JTEKT official product pages per designation, accepted only when Nachi 200/300 series catalogue row and KOYO NU/NJ catalogue row agree with it (both Finer Power catalogue PDFs). Angular contact large 72/73 and precision spindle 719xx/B70xx: no source in hand, left blank. Thrust 511/512/513/514 already covered above; re-read and re-confirmed this pass. Angular contact 72B/73B large sizes (7222B-7332B) and precision spindle 719xx/B70xx: NTN Rolling Bearings catalogue, angular contact ball bearings chapter (ntnglobal.com/en/products/catalog/pdf/2203E_b04.pdf), read row by row with the bore taken from the table's bore-group heading. The parser was validated against the 43 designations already in this file (7202B, 7205B, 7316B, 7320B, 7301 and others): all 43 agreed exactly, none disagreed. NTN prints the 719xx series as 79xx and the B70xx series as 70xx; that mapping is used for those codes. 71900-71904 are not in that table and stay blank. Large cylindrical 22x/23x sizes (NU206, NU220-NU236): NTN cylindrical roller bearings chapter (ntnglobal.com/en/products/catalog/pdf/2203E_b06.pdf), same row-by-row read with the bore from the bore-group heading; parser validated against the 43 cylindrical designations already in this file, all agreed. NJ and NUP variants of those sizes are not in that table and stay blank.",
   "_updated": "2026-12-08",
   "dims": {
     "1200": [
@@ -2866,6 +2866,56 @@
       100.0,
       150.0,
       24.0
+    ],
+    "NU206": [
+      30.0,
+      62.0,
+      16.0
+    ],
+    "NU220": [
+      100.0,
+      180.0,
+      34.0
+    ],
+    "NU222": [
+      110.0,
+      200.0,
+      38.0
+    ],
+    "NU224": [
+      120.0,
+      215.0,
+      40.0
+    ],
+    "NU226": [
+      130.0,
+      230.0,
+      40.0
+    ],
+    "NU228": [
+      140.0,
+      250.0,
+      42.0
+    ],
+    "NU230": [
+      150.0,
+      270.0,
+      45.0
+    ],
+    "NU232": [
+      160.0,
+      290.0,
+      48.0
+    ],
+    "NU234": [
+      170.0,
+      310.0,
+      52.0
+    ],
+    "NU236": [
+      180.0,
+      320.0,
+      52.0
     ]
   }
 }
