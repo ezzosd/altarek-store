@@ -313,9 +313,7 @@
   });
   if(sendCartButton) sendCartButton.addEventListener('click',sendCart);
   if(loadMoreBtn) loadMoreBtn.addEventListener('click',function(){shown+=PAGE_SIZE;render();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();if(e.ctrlKey&&e.shiftKey&&e.key==='A'){e.preventDefault();window.location.href='admin.html';}});
-  var adminClicks=0,adminTimer=null,copyEl=document.querySelector('.footer p');
-  if(copyEl){copyEl.style.userSelect='none';copyEl.addEventListener('click',function(){adminClicks++;clearTimeout(adminTimer);adminTimer=setTimeout(function(){adminClicks=0;},3000);if(adminClicks>=5){adminClicks=0;window.location.href='admin.html';}});}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();});
   var yearEl=document.getElementById('year');if(yearEl)yearEl.textContent=new Date().getFullYear();
   updateCartUI();
   function loadProducts() {
