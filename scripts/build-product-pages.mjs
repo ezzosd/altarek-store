@@ -94,6 +94,38 @@ function seriesKey(code) {
   return '';
 }
 
+const DIM_TAIL = ['-UL','-P4S','-T','-2RSD','-2RS','-ZZ','-C','-1','UL','P4S','2RSD','2RS','ZZ',
+  'ECPC3','ECMC3','ECP','ECM','ECBM','BECBM','BECBP','ECBP','ETN9','C3','C4','PP','P','K'];
+// Candidate dimension keys for a product code, most specific first.
+function dimsKeys(code) {
+  let cur = String(code || '').toUpperCase().replace(/\s+/g, '');
+  const out = cur ? [cur] : [];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const t of DIM_TAIL) {
+      if (cur.endsWith(t) && cur.length > t.length + 2) {
+        cur = cur.slice(0, -t.length).replace(/-+$/, '');
+        if (cur && !out.includes(cur)) out.push(cur);
+        changed = true;
+        break;
+      }
+    }
+  }
+  const res = [...out];
+  for (const x of out) {
+    if (/^7[123]\d\d$/.test(x) && !res.includes(x + 'B')) res.push(x + 'B');
+    if (/^7[123]\d\d[A-Z]$/.test(x) && !res.includes(x.slice(0, -1))) res.push(x.slice(0, -1));
+  }
+  const sk = seriesKey(code);
+  if (sk && !res.includes(sk)) res.push(sk);
+  return res;
+}
+function lookupDims(code) {
+  for (const k of dimsKeys(code)) if (dims[k]) return dims[k];
+  return null;
+}
+
 const normaliseBrand = (raw) => {
   const v = String(raw || '').trim();
   if (!v) return '';
@@ -123,8 +155,8 @@ for (const p of raw) {
   if (p.category === 'رولمان بلي') {
     // Verified sizes ride in products.json too, so the catalogue grid and the
     // WhatsApp message a buyer's button builds can carry them.
-    const k = seriesKey(name);
-    if (k && dims[k]) next.size = fmtDims(dims[k]);
+    const dv = lookupDims(name);
+    if (dv) next.size = fmtDims(dv);
   }
   if (!p.size) {
     if (p.category === 'أويل سيل') {
@@ -174,7 +206,7 @@ for (const p of kept) {
     const m = /^(6[023]\d\d)-?(ZZ|2RS)C3$/i.exec(name);
     e.variant = m ? m[2].toUpperCase() : '';
     e.base = seriesKey(name);
-    e.dims = e.base && dims[e.base] ? dims[e.base] : null;
+    e.dims = lookupDims(name);
     e.group = familyOf(name).group;
   } else if (p.category === 'أويل سيل') {
     e.seal = sealParts(name);

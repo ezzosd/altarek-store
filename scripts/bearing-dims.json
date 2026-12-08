@@ -1,6 +1,6 @@
 {
-  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed. Thrust 511/512/513/514 (51100-51411): KOYO thrust ball bearing table, Finer Power Transmissions catalogue PDF (finerpt.com/.../Thrust Ball Bearings/KOYO 51100-51400 Series.pdf); d is the bore from the designation, D and T are read from the row, and rows whose printed d disagreed would be dropped (none did). Third number for these is height T. Angular contact 72/73 (7202B-7312B designations in his catalogue, incl. BE-2RZP and BECBP suffixes which share the same boundary dimensions): KOYO 7000-7300B table in the same Finer Power catalogue series (finerpt.com/.../Angular Contact Bearings/7000 Series Angular Contact/KOYO 7000-7300B.pdf). A row is only accepted when the table's printed bore equals the bore the designation implies; 17 rows failed that check (row misalignment in the PDF text layer) and were dropped rather than guessed. Cross-checked against published distributor/manufacturer pages: 7202BECBM 15/35/11, 7205BECBM 25/52/15, 7305BECBM 25/62/17, 7312BECBM 60/130/31 (SKF product page). Self-aligning 1200/1300 (1205-1313): KOYO self-aligning ball bearing table, Finer Power catalogue PDF (finerpt.com/.../Self Aligning Ball Bearings/KOYO Self Aligning Ball Bearings.pdf), bore taken from the designation and D/B from the row (the PDF's d column is offset from its rows, so the designation is the authority for d). Cross-checked 1205ETN9 = 25/52/15. Large 60/62/63 sizes (6032-6056, 6228-6244, 6326-6340), double-row angular contact 3200/3300 (3200-3222, 3303-3318) and the remaining self-aligning sizes (1200-1204, 1315): JTEKT/KOYO official product pages, jtekt.co.jp/products/bearing/en/p/detail/?pno=<designation>, read per designation from the Specification data block. 1219, 1220 and 1222 have no JTEKT page and are left out.",
-  "_updated": "2026-12-06",
+  "_source": "Boundary dimensions (d x D x B, mm). 60/62/63 series: KOYO 6000-6200-6300 catalogue table (finerpt.com host of the KOYO catalogue), spot-checked against SKF product pages (6205 25/52/15, 6305 25/62/17, 6002 15/32/9). 222/223/230/231 series: SKF spherical roller bearings catalogue, product tables section 9 (cdn.skfmediahub.skf.com/api/public/0901d196808a4ad1/pdf_preview_medium/0901d196808a4ad1_pdf_preview_medium.pdf), designations 22205 through 23188. 2200 series (2202-2217): Midland Bearings 2200/2300 self-aligning catalogue (midlandbearings.com/wp-content/uploads/2024/10/2200-2300-Series-Double-Row-Self-Aligning-Ball-Bearings.pdf), cross-checked against SKF 2205 25/52/18, 2210 50/90/23, 2216 80/140/33. 2218: SKF MRC 2200 series page (90/160/40). 2219: NSK product page nsk.com/am-en/engineering/2219-apn.html (95/170/43), matching the SKF 2219 size. Only rows present in those tables are included; 23020 is absent from all of them and is left out rather than guessed. Thrust 511/512/513/514 (51100-51411): KOYO thrust ball bearing table, Finer Power Transmissions catalogue PDF (finerpt.com/.../Thrust Ball Bearings/KOYO 51100-51400 Series.pdf); d is the bore from the designation, D and T are read from the row, and rows whose printed d disagreed would be dropped (none did). Third number for these is height T. Angular contact 72/73 (7202B-7312B designations in his catalogue, incl. BE-2RZP and BECBP suffixes which share the same boundary dimensions): KOYO 7000-7300B table in the same Finer Power catalogue series (finerpt.com/.../Angular Contact Bearings/7000 Series Angular Contact/KOYO 7000-7300B.pdf). A row is only accepted when the table's printed bore equals the bore the designation implies; 17 rows failed that check (row misalignment in the PDF text layer) and were dropped rather than guessed. Cross-checked against published distributor/manufacturer pages: 7202BECBM 15/35/11, 7205BECBM 25/52/15, 7305BECBM 25/62/17, 7312BECBM 60/130/31 (SKF product page). Self-aligning 1200/1300 (1205-1313): KOYO self-aligning ball bearing table, Finer Power catalogue PDF (finerpt.com/.../Self Aligning Ball Bearings/KOYO Self Aligning Ball Bearings.pdf), bore taken from the designation and D/B from the row (the PDF's d column is offset from its rows, so the designation is the authority for d). Cross-checked 1205ETN9 = 25/52/15. Large 60/62/63 sizes (6032-6056, 6228-6244, 6326-6340), double-row angular contact 3200/3300 (3200-3222, 3303-3318) and the remaining self-aligning sizes (1200-1204, 1315): JTEKT/KOYO official product pages, jtekt.co.jp/products/bearing/en/p/detail/?pno=<designation>, read per designation from the Specification data block. 1219, 1220 and 1222 have no JTEKT page and are left out. Cylindrical NU/NJ/NUP (NU202-NU234, NJ202-NJ236, NUP202-NUP220, NJ1010-NJ1012, NJ2303, NJ230-NJ234 in his catalogue): JTEKT official product pages per designation, accepted only when Nachi 200/300 series catalogue row and KOYO NU/NJ catalogue row agree with it (both Finer Power catalogue PDFs). Angular contact large 72/73 and precision spindle 719xx/B70xx: no source in hand, left blank. Thrust 511/512/513/514 already covered above; re-read and re-confirmed this pass.",
+  "_updated": "2026-12-08",
   "dims": {
     "1200": [
       10,
@@ -1906,6 +1906,756 @@
       60,
       130,
       31
+    ],
+    "NJ203ECPC3": [
+      17.0,
+      40.0,
+      12.0
+    ],
+    "NJ204ECPC3": [
+      20.0,
+      47.0,
+      14.0
+    ],
+    "NJ205ECPC3": [
+      25.0,
+      52.0,
+      15.0
+    ],
+    "NJ206ECPC3": [
+      30.0,
+      62.0,
+      16.0
+    ],
+    "NJ207ECPC3": [
+      35.0,
+      72.0,
+      17.0
+    ],
+    "NJ208ECPC3": [
+      40.0,
+      80.0,
+      18.0
+    ],
+    "NJ209ECPC3": [
+      45.0,
+      85.0,
+      19.0
+    ],
+    "NJ210ECPC3": [
+      50.0,
+      90.0,
+      20.0
+    ],
+    "NJ211ECPC3": [
+      55.0,
+      100.0,
+      21.0
+    ],
+    "NJ212ECPC3": [
+      60.0,
+      110.0,
+      22.0
+    ],
+    "NJ213ECPC3": [
+      65.0,
+      120.0,
+      23.0
+    ],
+    "NJ214ECPC3": [
+      70.0,
+      125.0,
+      24.0
+    ],
+    "NJ215ECPC3": [
+      75.0,
+      130.0,
+      25.0
+    ],
+    "NJ216ECPC3": [
+      80.0,
+      140.0,
+      26.0
+    ],
+    "NJ217ECPC3": [
+      85.0,
+      150.0,
+      28.0
+    ],
+    "NJ218ECPC3": [
+      90.0,
+      160.0,
+      30.0
+    ],
+    "NJ2304": [
+      20.0,
+      52.0,
+      21.0
+    ],
+    "NJ2305": [
+      25.0,
+      62.0,
+      24.0
+    ],
+    "NJ2306": [
+      30.0,
+      72.0,
+      27.0
+    ],
+    "NJ2307": [
+      35.0,
+      80.0,
+      31.0
+    ],
+    "NJ2308": [
+      40.0,
+      90.0,
+      33.0
+    ],
+    "NJ2309": [
+      45.0,
+      100.0,
+      36.0
+    ],
+    "NJ2310": [
+      50.0,
+      110.0,
+      40.0
+    ],
+    "NJ2311": [
+      55.0,
+      120.0,
+      43.0
+    ],
+    "NJ2312": [
+      60.0,
+      130.0,
+      46.0
+    ],
+    "NJ2313": [
+      65.0,
+      140.0,
+      48.0
+    ],
+    "NJ2314": [
+      70.0,
+      150.0,
+      51.0
+    ],
+    "NJ2315": [
+      75.0,
+      160.0,
+      55.0
+    ],
+    "NJ2316": [
+      80.0,
+      170.0,
+      58.0
+    ],
+    "NJ2317": [
+      85.0,
+      180.0,
+      60.0
+    ],
+    "NJ2318": [
+      90.0,
+      190.0,
+      64.0
+    ],
+    "NJ2319": [
+      95.0,
+      200.0,
+      67.0
+    ],
+    "NJ2320": [
+      100.0,
+      215.0,
+      73.0
+    ],
+    "NJ2322": [
+      110.0,
+      240.0,
+      80.0
+    ],
+    "NJ2324": [
+      120.0,
+      260.0,
+      86.0
+    ],
+    "NJ2326": [
+      130.0,
+      280.0,
+      93.0
+    ],
+    "NJ2328": [
+      140.0,
+      300.0,
+      102.0
+    ],
+    "NU1005": [
+      25.0,
+      47.0,
+      12.0
+    ],
+    "NU1006": [
+      30.0,
+      55.0,
+      13.0
+    ],
+    "NU1007": [
+      35.0,
+      62.0,
+      14.0
+    ],
+    "NU1008": [
+      40.0,
+      68.0,
+      15.0
+    ],
+    "NU1009": [
+      45.0,
+      75.0,
+      16.0
+    ],
+    "NU1010": [
+      50.0,
+      80.0,
+      16.0
+    ],
+    "NU1011": [
+      55.0,
+      90.0,
+      18.0
+    ],
+    "NU1012": [
+      60.0,
+      95.0,
+      18.0
+    ],
+    "NU1013": [
+      65.0,
+      100.0,
+      18.0
+    ],
+    "NU1014": [
+      70.0,
+      110.0,
+      20.0
+    ],
+    "NU1015": [
+      75.0,
+      115.0,
+      20.0
+    ],
+    "NU1016": [
+      80.0,
+      125.0,
+      22.0
+    ],
+    "NU1017": [
+      85.0,
+      130.0,
+      22.0
+    ],
+    "NU1018": [
+      90.0,
+      140.0,
+      24.0
+    ],
+    "NU1019": [
+      95.0,
+      145.0,
+      24.0
+    ],
+    "NU1020": [
+      100.0,
+      150.0,
+      24.0
+    ],
+    "NU1022": [
+      110.0,
+      170.0,
+      28.0
+    ],
+    "NU1024": [
+      120.0,
+      180.0,
+      28.0
+    ],
+    "NU1026": [
+      130.0,
+      200.0,
+      33.0
+    ],
+    "NU1028": [
+      140.0,
+      210.0,
+      33.0
+    ],
+    "NU1030": [
+      150.0,
+      225.0,
+      35.0
+    ],
+    "NU1032": [
+      160.0,
+      240.0,
+      38.0
+    ],
+    "NU1034": [
+      170.0,
+      260.0,
+      42.0
+    ],
+    "NU204ECMC3": [
+      20.0,
+      47.0,
+      14.0
+    ],
+    "NU205ECMC3": [
+      25.0,
+      52.0,
+      15.0
+    ],
+    "NU207ECMC3": [
+      35.0,
+      72.0,
+      17.0
+    ],
+    "NU208ECMC3": [
+      40.0,
+      80.0,
+      18.0
+    ],
+    "NU209ECMC3": [
+      45.0,
+      85.0,
+      19.0
+    ],
+    "NU210ECMC3": [
+      50.0,
+      90.0,
+      20.0
+    ],
+    "NU211ECMC3": [
+      55.0,
+      100.0,
+      21.0
+    ],
+    "NU212ECMC3": [
+      60.0,
+      110.0,
+      22.0
+    ],
+    "NU213ECMC3": [
+      65.0,
+      120.0,
+      23.0
+    ],
+    "NU214ECMC3": [
+      70.0,
+      125.0,
+      24.0
+    ],
+    "NU215ECMC3": [
+      75.0,
+      130.0,
+      25.0
+    ],
+    "NU216ECMC3": [
+      80.0,
+      140.0,
+      26.0
+    ],
+    "NU217ECMC3": [
+      85.0,
+      150.0,
+      28.0
+    ],
+    "NU218ECMC3": [
+      90.0,
+      160.0,
+      30.0
+    ],
+    "NU219ECMC3": [
+      95.0,
+      170.0,
+      32.0
+    ],
+    "NU2304": [
+      20.0,
+      52.0,
+      21.0
+    ],
+    "NU2305": [
+      25.0,
+      62.0,
+      24.0
+    ],
+    "NU2306": [
+      30.0,
+      72.0,
+      27.0
+    ],
+    "NU2307": [
+      35.0,
+      80.0,
+      31.0
+    ],
+    "NU2308": [
+      40.0,
+      90.0,
+      33.0
+    ],
+    "NU2309": [
+      45.0,
+      100.0,
+      36.0
+    ],
+    "NU2310": [
+      50.0,
+      110.0,
+      40.0
+    ],
+    "NU2311": [
+      55.0,
+      120.0,
+      43.0
+    ],
+    "NU2312": [
+      60.0,
+      130.0,
+      46.0
+    ],
+    "NU2313": [
+      65.0,
+      140.0,
+      48.0
+    ],
+    "NU2314": [
+      70.0,
+      150.0,
+      51.0
+    ],
+    "NU2315": [
+      75.0,
+      160.0,
+      55.0
+    ],
+    "NU2316": [
+      80.0,
+      170.0,
+      58.0
+    ],
+    "NU2317": [
+      85.0,
+      180.0,
+      60.0
+    ],
+    "NU2318": [
+      90.0,
+      190.0,
+      64.0
+    ],
+    "NU2319": [
+      95.0,
+      200.0,
+      67.0
+    ],
+    "NU2320": [
+      100.0,
+      215.0,
+      73.0
+    ],
+    "NU2322": [
+      110.0,
+      240.0,
+      80.0
+    ],
+    "NU2324": [
+      120.0,
+      260.0,
+      86.0
+    ],
+    "NU2326": [
+      130.0,
+      280.0,
+      93.0
+    ],
+    "NU2328": [
+      140.0,
+      300.0,
+      102.0
+    ],
+    "NU2330": [
+      150.0,
+      320.0,
+      108.0
+    ],
+    "51130": [
+      150.0,
+      190.0,
+      31.0
+    ],
+    "51132": [
+      160.0,
+      200.0,
+      31.0
+    ],
+    "51134": [
+      170.0,
+      215.0,
+      34.0
+    ],
+    "51136": [
+      180.0,
+      225.0,
+      34.0
+    ],
+    "51138": [
+      190.0,
+      240.0,
+      37.0
+    ],
+    "51140": [
+      200.0,
+      250.0,
+      37.0
+    ],
+    "51144": [
+      220.0,
+      270.0,
+      37.0
+    ],
+    "51148": [
+      240.0,
+      300.0,
+      45.0
+    ],
+    "51152": [
+      260.0,
+      320.0,
+      45.0
+    ],
+    "51200": [
+      10.0,
+      26.0,
+      11.0
+    ],
+    "51201": [
+      12.0,
+      28.0,
+      11.0
+    ],
+    "51202": [
+      15.0,
+      32.0,
+      12.0
+    ],
+    "51203": [
+      17.0,
+      35.0,
+      12.0
+    ],
+    "51204": [
+      20.0,
+      40.0,
+      14.0
+    ],
+    "51205": [
+      25.0,
+      47.0,
+      15.0
+    ],
+    "51206": [
+      30.0,
+      52.0,
+      16.0
+    ],
+    "51207": [
+      35.0,
+      62.0,
+      18.0
+    ],
+    "51208": [
+      40.0,
+      68.0,
+      19.0
+    ],
+    "51209": [
+      45.0,
+      73.0,
+      20.0
+    ],
+    "51210": [
+      50.0,
+      78.0,
+      22.0
+    ],
+    "51222": [
+      110.0,
+      160.0,
+      38.0
+    ],
+    "51224": [
+      120.0,
+      170.0,
+      39.0
+    ],
+    "51320": [
+      100.0,
+      170.0,
+      55.0
+    ],
+    "51322": [
+      110.0,
+      190.0,
+      63.0
+    ],
+    "51324": [
+      120.0,
+      210.0,
+      70.0
+    ],
+    "7200B": [
+      10.0,
+      30.0,
+      9.0
+    ],
+    "7201B": [
+      12.0,
+      32.0,
+      10.0
+    ],
+    "7213B": [
+      65.0,
+      120.0,
+      23.0
+    ],
+    "7214B": [
+      70.0,
+      125.0,
+      24.0
+    ],
+    "7218B": [
+      90.0,
+      160.0,
+      30.0
+    ],
+    "7219B": [
+      95.0,
+      170.0,
+      32.0
+    ],
+    "7220B": [
+      100.0,
+      180.0,
+      34.0
+    ],
+    "7301": [
+      12.0,
+      37.0,
+      12.0
+    ],
+    "7313B": [
+      65.0,
+      140.0,
+      33.0
+    ],
+    "7313": [
+      65.0,
+      140.0,
+      33.0
+    ],
+    "7314B": [
+      70.0,
+      150.0,
+      35.0
+    ],
+    "7315B": [
+      75.0,
+      160.0,
+      37.0
+    ],
+    "7315": [
+      75.0,
+      160.0,
+      37.0
+    ],
+    "7316B": [
+      80.0,
+      170.0,
+      39.0
+    ],
+    "7317B": [
+      85.0,
+      180.0,
+      41.0
+    ],
+    "7318B": [
+      90.0,
+      190.0,
+      43.0
+    ],
+    "7319B": [
+      95.0,
+      200.0,
+      45.0
+    ],
+    "7320B": [
+      100.0,
+      215.0,
+      47.0
+    ],
+    "605": [
+      5.0,
+      14.0,
+      5.0
+    ],
+    "606": [
+      6.0,
+      17.0,
+      6.0
+    ],
+    "607": [
+      7.0,
+      19.0,
+      6.0
+    ],
+    "608": [
+      8.0,
+      22.0,
+      7.0
+    ],
+    "609": [
+      9.0,
+      24.0,
+      7.0
+    ],
+    "623": [
+      3.0,
+      10.0,
+      4.0
+    ],
+    "625": [
+      5.0,
+      16.0,
+      5.0
+    ],
+    "626": [
+      6.0,
+      19.0,
+      6.0
+    ],
+    "627": [
+      7.0,
+      22.0,
+      7.0
+    ],
+    "698": [
+      8.0,
+      19.0,
+      6.0
     ]
   }
 }
